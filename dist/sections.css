@@ -1,0 +1,164 @@
+/* Clear, high-contrast sections beneath the approved tiger hero. */
+.growth-site{color:var(--ink)}
+.growth-section{padding-block:100px}
+.growth-site h2{font-family:'Anton','Impact','Arial Narrow',sans-serif;font-size:clamp(56px,6.7vw,96px);font-weight:400;font-style:normal;letter-spacing:-.015em;line-height:1.04;margin:0}
+.growth-site p{font-size:19px;line-height:1.65;margin:0}
+.growth-site h3,.growth-site h4{font-family:var(--sans);font-weight:700;letter-spacing:-.035em;line-height:1.18}
+.growth-button{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:17px 27px;border:2px solid var(--ink);border-radius:4px;background:var(--ink);color:var(--cream);font-size:17px;font-weight:650;line-height:1.3;text-align:center;transition:background .18s,border-color .18s}
+.growth-button:hover{background:#242424;border-color:#242424}
+.growth-button:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+.growth-intro{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:80px;padding-bottom:72px}
+.growth-intro-copy>p:first-child{font-size:clamp(23px,2.1vw,29px);line-height:1.35;font-weight:650;letter-spacing:-.025em}
+.growth-intro-copy>p+p{margin-top:22px}
+.growth-intro-copy .growth-button{margin-top:30px}
+.growth-site .services-label{font-size:25px;letter-spacing:-.025em;margin:0 0 28px}
+.growth-service-grid{display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid var(--ink)}
+.growth-service{padding:32px 40px 36px 0;border-top:2px solid var(--ink)}
+.growth-service:nth-child(even){border-left:1px solid #b5a68f;padding-inline:40px 0}
+.growth-service h4{font-size:29px;margin:0 0 18px}
+.growth-service p{max-width:535px}
+.growth-experience{background:var(--ink);color:var(--cream)}
+.growth-section-heading{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:80px;margin-bottom:48px}
+.growth-section-heading>p{max-width:420px;font-size:22px;padding-bottom:4px}
+.growth-brand-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.growth-brand{background:var(--cream);color:var(--ink)}
+.growth-brand-logo{height:190px;display:flex;align-items:center;justify-content:center;background:#000;padding:30px}
+.growth-brand-logo:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.growth-brand-logo img{height:auto;object-fit:contain;transition:transform .2s}
+.growth-brand-logo:hover img{transform:scale(1.035)}
+.growth-brand-logo .motion-logo{width:76%;max-width:370px}
+.growth-brand-logo .ripit-logo{width:48%;max-width:220px}
+.growth-brand-copy{padding:32px}
+.growth-brand h3{font-size:32px;margin:0 0 15px}
+.growth-brand-copy>p{min-height:64px;font-size:19px}
+.growth-brand-person{display:flex;align-items:center;gap:20px;border-top:1px solid #b5a68f;padding-top:24px;margin:26px 0 0}
+.growth-person-photo{width:92px;height:100px;overflow:hidden;position:relative;flex:none;background:#eadfc9}
+.growth-person-photo img{position:absolute;max-width:none;width:auto;height:145px;top:0;left:50%;transform:translateX(-50%)}
+.growth-logan img{height:185px;top:-5px}
+.growth-brand-person figcaption{font-size:18px;font-weight:650}
+.growth-team>h2{margin-bottom:48px}
+.growth-team-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.growth-team-photo{aspect-ratio:1.25;overflow:hidden;background:var(--surface-alt)}
+.growth-team-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 47%}
+.growth-team-photo .growth-dylan{object-position:50% 35%}
+.growth-person h3{font-size:33px;margin:26px 0 10px}
+.growth-person .growth-role{font-size:19px;font-weight:600;line-height:1.4}
+.growth-person ul{border-top:1px solid #b5a68f;padding:20px 0 0 23px;margin:22px 0 0;font-size:18px;line-height:1.7}
+.growth-person li{padding-left:4px}
+.growth-process{background:var(--ink);color:var(--cream)}
+.growth-steps{counter-reset:step;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:44px;padding:0;margin:52px 0 0}
+.growth-steps>li{counter-increment:step}
+.growth-steps>li::before{content:counter(step,decimal-leading-zero);display:block;font-family:'Anton','Impact',sans-serif;font-size:48px;line-height:1;border-bottom:1px solid #8b8171;padding-bottom:20px;margin-bottom:26px}
+.growth-steps h3{font-size:28px;margin:0 0 18px}
+.growth-steps p{font-size:19px}
+.growth-contact{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:70px}
+.growth-contact h2{font-size:clamp(60px,7.6vw,112px)}
+.growth-contact-copy>p{font-size:23px;line-height:1.5}
+.growth-contact-copy .growth-button{margin-top:28px}
+.growth-email{display:block;width:fit-content;font-size:18px;font-weight:600;text-decoration:underline;text-underline-offset:5px;overflow-wrap:anywhere;margin-top:28px}
+.growth-footer{display:flex;align-items:center;justify-content:space-between;gap:30px;padding-block:36px;border-top:2px solid var(--ink);font-size:15px}
+.growth-footer>a:last-child{font-weight:600;text-decoration:underline;text-underline-offset:4px}
+
+/* Keep the inquiry as clear and readable as the page. */
+:is(#inquiry-dialog,.inquiry-panel){width:700px;max-width:calc(100% - 32px);max-height:calc(100dvh - 32px);padding:42px;border:2px solid var(--ink);border-radius:4px;background:var(--cream)}
+:is(#inquiry-dialog,.inquiry-panel) h2{font-family:'Anton','Impact',sans-serif;font-size:52px;line-height:1.05;letter-spacing:-.015em;margin-bottom:16px}
+:is(#inquiry-dialog,.inquiry-panel) h3{font-size:28px;font-weight:700;letter-spacing:-.02em}
+:is(#inquiry-dialog,.inquiry-panel) .dialog-intro{font-size:18px;line-height:1.55;margin-bottom:26px;color:var(--ink)}
+:is(#inquiry-dialog,.inquiry-panel) label,:is(#inquiry-dialog,.inquiry-panel) legend{font-size:16px;font-weight:600;line-height:1.4;color:var(--ink)}
+:is(#inquiry-dialog,.inquiry-panel) input:not([type=checkbox]),:is(#inquiry-dialog,.inquiry-panel) textarea{font-size:16px;background:#fffaf0;border:1px solid #8b8171;border-radius:3px;padding:13px 14px}
+:is(#inquiry-dialog,.inquiry-panel) .service-options{gap:9px}
+:is(#inquiry-dialog,.inquiry-panel) .service-options span{font-size:15px;font-weight:500;line-height:1.4;padding:10px 12px;border-radius:3px;border-color:#8b8171}
+:is(#inquiry-dialog,.inquiry-panel) .service-options input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}
+:is(#inquiry-dialog,.inquiry-panel) .button{font-size:16px;border-radius:4px;min-height:52px;padding:15px 22px}
+:is(#inquiry-dialog,.inquiry-panel) .dialog-close{font-size:30px;width:44px;height:44px;right:12px;top:12px}
+:is(#inquiry-dialog,.inquiry-panel) .form-note,:is(#inquiry-dialog,.inquiry-panel) .fallback-label{font-size:14px;line-height:1.5;color:var(--ink)}
+#inquiry-result>p,:is(#inquiry-dialog,.inquiry-panel) .text-link,#edit-inquiry{font-size:16px;line-height:1.5}
+:is(#inquiry-dialog,.inquiry-panel) a{overflow-wrap:anywhere}
+
+@media(max-width:1100px){
+  .growth-section{padding-block:78px}
+  .growth-intro,.growth-section-heading{gap:45px}
+  .growth-service{padding-right:28px}
+  .growth-service:nth-child(even){padding-left:28px}
+  .growth-service h4{font-size:26px}
+  .growth-contact{grid-template-columns:1fr;gap:36px}
+  .growth-steps{gap:28px}
+  .growth-steps h3{font-size:25px}
+  .growth-brand-copy{padding:28px}
+}
+@media(max-width:800px){
+  .growth-section{padding-block:64px}
+  .growth-site h2{font-size:64px}
+  .growth-intro{grid-template-columns:1fr;gap:28px;padding-bottom:48px}
+  .growth-intro-copy{max-width:620px}
+  .growth-intro-copy>p:first-child{font-size:23px}
+  .growth-site p{font-size:18px}
+  .growth-section-heading{grid-template-columns:1fr;gap:28px}
+  .growth-section-heading>p{font-size:20px}
+  .growth-brand-grid{gap:24px}
+  .growth-brand-logo{height:155px;padding:22px}
+  .growth-brand-copy{padding:24px}
+  .growth-brand h3{font-size:29px}
+  .growth-brand-copy>p{font-size:18px;min-height:116px}
+  .growth-brand-person{gap:14px}
+  .growth-person-photo{width:72px;height:84px}
+  .growth-person-photo img{height:125px}
+  .growth-logan img{height:158px}
+  .growth-brand-person figcaption{font-size:16px}
+  .growth-team-grid{gap:26px}
+  .growth-person h3{font-size:28px}
+  .growth-person .growth-role{font-size:18px}
+  .growth-steps{grid-template-columns:1fr;gap:32px}
+  .growth-steps>li{display:grid;grid-template-columns:76px 1fr;column-gap:24px}
+  .growth-steps>li::before{grid-row:span 2;border:0;padding:0;margin:0}
+  .growth-steps h3{font-size:27px;margin-bottom:12px}
+  .growth-contact h2{font-size:80px}
+  .growth-contact-copy>p{font-size:22px}
+}
+@media(max-width:620px){
+  .growth-section{padding-block:52px}
+  .growth-site h2{font-size:clamp(48px,12.8vw,68px)}
+  .growth-intro,.growth-section-heading{grid-template-columns:1fr;gap:28px}
+  .growth-intro{padding-bottom:44px}
+  .growth-intro-copy>p:first-child{font-size:24px}
+  .growth-site p{font-size:18px;line-height:1.6}
+  .growth-intro-copy>p+p{margin-top:16px}
+  .growth-intro-copy .growth-button{margin-top:24px}
+  .growth-button{font-size:16px;padding:15px 21px}
+  .growth-site .services-label{font-size:23px;line-height:1.25;margin-bottom:24px;max-width:300px}
+  .growth-service-grid{grid-template-columns:1fr}
+  .growth-service,.growth-service:nth-child(even){padding:25px 0 29px;border-left:0}
+  .growth-service h4{font-size:27px;margin-bottom:14px}
+  .growth-section-heading{margin-bottom:32px}
+  .growth-section-heading>p{font-size:20px}
+  .growth-brand-grid,.growth-team-grid{grid-template-columns:1fr;gap:32px}
+  .growth-brand-logo{height:155px}
+  .growth-brand-copy{padding:26px}
+  .growth-brand h3{font-size:30px}
+  .growth-brand-copy>p{min-height:0;font-size:18px}
+  .growth-person-photo{width:86px;height:92px}
+  .growth-person-photo img{height:135px}
+  .growth-logan img{height:172px}
+  .growth-brand-person figcaption{font-size:18px}
+  .growth-team>h2{margin-bottom:32px}
+  .growth-team-grid{gap:42px}
+  .growth-person h3{font-size:30px;margin-top:22px}
+  .growth-person .growth-role{font-size:18px}
+  .growth-person ul{font-size:18px;margin-top:18px;padding-top:16px}
+  .growth-steps{margin-top:36px}
+  .growth-steps>li{grid-template-columns:48px 1fr;column-gap:18px}
+  .growth-steps>li::before{font-size:37px}
+  .growth-steps h3{font-size:25px}
+  .growth-contact{gap:28px}
+  .growth-contact h2{font-size:clamp(46px,12.5vw,68px)}
+  .growth-contact-copy>p{font-size:20px}
+  .growth-email{font-size:16px;line-height:1.5}
+  .growth-footer{flex-wrap:wrap;gap:25px 20px;padding-block:28px;font-size:14px}
+  .growth-footer .brand{flex-basis:100%}
+  :is(#inquiry-dialog,.inquiry-panel){padding:32px 22px;max-width:calc(100% - 24px)}
+  :is(#inquiry-dialog,.inquiry-panel) h2{font-size:42px}
+  :is(#inquiry-dialog,.inquiry-panel) .dialog-intro{font-size:17px}
+  :is(#inquiry-dialog,.inquiry-panel) .dialog-close{right:6px;top:6px}
+  :is(#inquiry-dialog,.inquiry-panel) .form-row{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.growth-brand-logo img,.growth-button{transition:none}}
