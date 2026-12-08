@@ -4,9 +4,13 @@ Website for Greaux — Dylan and Charlotte, two social-first, AI-forward creativ
 
 Live website: https://greaux.vercel.app
 
+Editing repository: https://github.com/cbarbrick/greaux-site
+
+Dylan: accept your collaborator invitation at https://github.com/cbarbrick/greaux-site/invitations, then sign in as `dylangarcai` to edit.
+
 ## Edit and publish
 
-Authorized GitHub collaborators can edit the website in this repository. Once this repository is connected to the existing Greaux Vercel project, committing to `main` publishes the change automatically. Other branches create previews.
+Authorized GitHub collaborators can edit the website in this repository. This repository is connected to the existing Greaux Vercel project. Committing to `main` publishes the change automatically. Other branches create previews.
 
 - Home: `dist/index.html`
 - Other pages: `dist/<page>/index.html`
@@ -29,6 +33,6 @@ This public repository allows anyone to read the website source. Only the owner 
 
 ## Publishing configuration
 
-Connect this repository to the existing `greaux` Vercel project. Framework: Other; output directory: `dist`; no build or install command.
+This repository is connected to the existing `greaux` Vercel project. Framework: Other; output directory: `dist`; no build or install command.
 
 Keep private notes, credentials, and environment files out of this repository.
