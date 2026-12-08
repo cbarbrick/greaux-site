@@ -3,36 +3,50 @@
   const cards = [...document.querySelectorAll('.content-card')];
   const context = document.querySelector('.content-context');
   const count = document.querySelector('.content-count');
+  const brandFilter = document.querySelector('.brand-filter');
+  const brandSelect = brandFilter.querySelector('select');
+  const groups = [...document.querySelectorAll('[data-work-group]')];
+  const brandNames = {
+    ripit: 'RIPIT', motion: 'MOTION', amazon: 'Amazon', disney: 'Disney+ × Amazon',
+    popsecret: 'Pop Secret', genaya: 'Genaya'
+  };
   const descriptions = {
-    all: 'Creator content, brand campaigns, and TikTok Shop.',
+    all: 'Brand campaigns, creator content, and TikTok Shop.',
+    brands: 'Brand-channel highlights and creator partnerships.',
     creators: 'Dylan & Charlotte. Behind the content.',
-    ripit: 'From RIPIT’s brand channel.',
-    motion: 'From MOTION’s brand channel.',
     shop: 'Product discovery with @flowercrownbarbie.'
   };
   function filterPosts(category) {
-    if (!Object.hasOwn(descriptions, category)) category = 'all';
+    const brand = Object.hasOwn(brandNames, category) ? category : null;
+    if (brand) category = 'brands';
+    else if (!Object.hasOwn(descriptions, category)) category = 'all';
     let total = 0;
     cards.forEach(card => {
-      card.hidden = category !== 'all' && card.dataset.category !== category;
+      card.hidden = (category !== 'all' && card.dataset.category !== category) || (brand && card.dataset.brand !== brand);
       if (!card.hidden) total++;
     });
+    groups.forEach(group => { group.hidden = !group.querySelector('.content-card:not([hidden])'); });
     filters.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === category)));
-    context.textContent = descriptions[category];
+    brandFilter.hidden = !['all', 'brands'].includes(category);
+    brandSelect.value = brand || 'all';
+    context.textContent = brand ? `Selected ${brandNames[brand]} posts.` : descriptions[category];
     count.textContent = `${total} ${total === 1 ? 'post' : 'posts'}`;
   }
   filters.hidden = false;
   filterPosts(new URLSearchParams(location.search).get('category') || 'all');
-  filters.addEventListener('click', event => {
-    const button = event.target.closest('[data-filter]');
-    if (!button) return;
-    const category = button.dataset.filter;
+  function setCategory(category) {
     filterPosts(category);
     const url = new URL(location.href);
     if (category === 'all') url.searchParams.delete('category');
     else url.searchParams.set('category', category);
     history.replaceState(null, '', url);
+  }
+  filters.addEventListener('click', event => {
+    const button = event.target.closest('[data-filter]');
+    if (button) setCategory(button.dataset.filter);
   });
+  brandSelect.addEventListener('change', () => setCategory(brandSelect.value === 'all' ? 'brands' : brandSelect.value));
+  window.addEventListener('popstate', () => filterPosts(new URLSearchParams(location.search).get('category') || 'all'));
   const dialog = document.querySelector('#content-dialog');
   const player = document.querySelector('.content-player');
   const original = document.querySelector('.content-original');

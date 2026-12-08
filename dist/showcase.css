@@ -1,0 +1,65 @@
+.showcase{padding-block:64px 72px}
+.showcase .compact-section-heading{margin-bottom:42px}
+.showcase-row+.showcase-row{margin-top:46px}
+.showcase-row-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+.showcase-row-title{display:flex;align-items:baseline;gap:14px}
+.showcase-index{font-size:12px;color:#756c5d;font-variant-numeric:tabular-nums}
+.showcase-row-title h3,.work-group-title{font-family:var(--sans);font-size:23px;line-height:1.2;letter-spacing:-.035em;font-weight:550;margin:0}
+.showcase-controls{display:flex;align-items:center;gap:8px}
+.showcase-position{font-size:12px;font-variant-numeric:tabular-nums;color:#756c5d;margin-right:10px;white-space:nowrap}
+.showcase-controls button{display:grid;place-items:center;width:44px;height:44px;flex:none;border:1px solid #bcb19d;border-radius:50%;background:transparent;color:#111;font:24px var(--sans);cursor:pointer;transition:background .18s,color .18s}
+.showcase-controls button:hover:not(:disabled){background:#111;color:var(--cream)}
+.showcase-controls button:disabled{opacity:.28;cursor:default}
+.showcase-controls button:focus-visible,.showcase-track:focus-visible,.brand-filter select:focus-visible{outline:2px solid #111;outline-offset:4px}
+.showcase-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 60px)/3.35);gap:20px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:2px;padding:5px 2px 18px;scrollbar-width:thin;scrollbar-color:#b6a990 transparent}
+.showcase-card{min-width:0;scroll-snap-align:start;color:#111}
+.showcase-preview.content-preview{display:block;position:relative;aspect-ratio:9/14;overflow:hidden;border-radius:13px;background:#111;color:#fff;isolation:isolate}
+.showcase-preview>img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.showcase-preview::after{content:'';position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,#0004,transparent 22%,transparent 54%,#000c);pointer-events:none}
+.showcase-preview:hover>img{transform:scale(1.025)}
+.showcase-preview:focus-visible{outline:3px solid #111;outline-offset:4px}
+.showcase-platform{position:absolute;top:13px;left:13px;z-index:1;border:1px solid #ffffff55;background:#111a;color:white;padding:6px 10px;border-radius:25px;font-size:11px;font-weight:550;line-height:1.2;backdrop-filter:blur(10px)}
+.showcase-result{position:absolute;z-index:1;bottom:20px;left:20px;right:18px;display:flex;align-items:end;justify-content:space-between;gap:10px}
+.showcase-result strong{font-size:clamp(30px,3vw,42px);font-weight:650;line-height:1;letter-spacing:-.045em}
+.showcase-result small{display:block;font-size:12px;font-weight:450;line-height:1.5;letter-spacing:0;margin-top:5px}
+.showcase-result>span:not(.showcase-play){font-size:15px}
+.showcase-play{display:grid;place-items:center;border:1px solid #ffffff99;background:#ffffff20;border-radius:50%;width:40px;height:40px;flex:none;backdrop-filter:blur(8px)}
+.showcase-play svg{fill:currentColor;width:18px;height:18px}
+.showcase-caption{display:flex;align-items:center;gap:12px;padding-top:16px}
+.showcase-caption>div{min-width:0}
+.showcase-caption h3{font:650 17px/1.25 var(--sans);letter-spacing:-.025em;margin:0 0 5px}
+.showcase-caption p{font:400 13px/1.45 var(--sans);color:#6b6254;margin:0;overflow-wrap:anywhere}
+.showcase-brand-icon{display:flex;align-items:center;justify-content:center;flex:none;width:55px;height:45px;padding:8px;border:1px solid #e5dece;background:white;border-radius:8px}
+.showcase-brand-icon img{width:100%;height:100%;object-fit:contain}
+.showcase-brand-icon.brand-motion{background:#080d15;border-color:#080d15}
+.showcase-brand-icon.brand-disney{background:#003847;border-color:#003847}
+.showcase-note{font-size:12px;line-height:1.6;color:#756c5d;margin:30px 0 0}
+.work-group+.work-group{margin-top:54px;border-top:1px solid var(--line);padding-top:32px}
+.work-group-title{margin:28px 0 24px}
+.work-group .content-grid{gap:30px 20px}
+.content-filter-meta{display:flex;align-items:center;gap:18px}
+.brand-filter select{font:450 14px var(--sans);background:transparent;color:var(--ink);border:1px solid #b5a68f;border-radius:25px;padding:11px 30px 11px 14px;min-height:44px;max-width:180px;cursor:pointer}
+.page-content .content-toolbar{align-items:center;flex-wrap:wrap}
+.page-content .showcase-result strong{font-size:32px}
+.page-content .showcase-caption h3{font-size:16px}
+.page-content .showcase-caption{align-items:start}
+.showcase-card.is-landscape .showcase-preview>img{object-fit:contain}
+.showcase-card.is-landscape .showcase-preview{background:#000}
+@media(max-width:1000px){.showcase-track{grid-auto-columns:calc((100% - 40px)/2.4)}.showcase-caption{gap:10px}.showcase-brand-icon{width:48px;height:42px;padding:7px}}
+@media(max-width:600px){
+ .showcase{padding-block:42px 48px}.showcase .compact-section-heading{margin-bottom:30px;gap:20px}
+ .showcase-row+.showcase-row{margin-top:34px}.showcase-row-head{gap:8px;margin-bottom:15px}
+ .showcase-row-title{gap:9px}.showcase-row-title h3{font-size:18px;max-width:210px}
+ .showcase-controls{gap:6px}.showcase-position{display:none}.showcase-controls button{width:40px;height:40px;font-size:22px}
+ .showcase-track{grid-auto-columns:80%;gap:14px;padding-bottom:15px}
+ .showcase-result strong{font-size:36px}.showcase-note{font-size:11px;margin-top:22px}
+ .showcase-caption h3{font-size:16px}.showcase-caption p{font-size:12px}
+ .work-group+.work-group{margin-top:36px;padding-top:20px}.work-group-title{font-size:22px;margin:20px 0}
+ .work-group .content-grid{gap:26px 14px}.page-content .showcase-caption{display:block;padding-top:12px}
+ .page-content .showcase-brand-icon{display:none}.page-content .showcase-result{left:12px;right:12px;bottom:15px}
+ .page-content .showcase-result strong{font-size:27px}.page-content .showcase-play{width:32px;height:32px}
+ .page-content .showcase-platform{top:10px;left:10px;font-size:10px;padding:5px 8px}
+ .page-content .showcase-preview{aspect-ratio:9/16;border-radius:9px}.page-content .showcase-caption h3{font-size:16px}
+ .page-content .content-toolbar{align-items:start;gap:16px}.content-filter-meta{width:100%;justify-content:space-between}
+}
+@media(prefers-reduced-motion:reduce){.showcase-preview>img,.showcase-controls button{transition:none}.showcase-preview:hover>img{transform:none}}
