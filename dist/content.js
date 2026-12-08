@@ -26,9 +26,10 @@
       if (!card.hidden) total++;
     });
     groups.forEach(group => { group.hidden = !group.querySelector('.content-card:not([hidden])'); });
-    filters.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === category)));
+    filters.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === (brand === "ripit" || brand === "motion" ? brand : category))));
     brandFilter.hidden = !['all', 'brands'].includes(category);
     brandSelect.value = brand || 'all';
+    document.querySelector('#group-brands').textContent = brand ? `${brandNames[brand]} highlights` : 'Brand campaigns';
     context.textContent = brand ? `Selected ${brandNames[brand]} posts.` : descriptions[category];
     count.textContent = `${total} ${total === 1 ? 'post' : 'posts'}`;
   }
