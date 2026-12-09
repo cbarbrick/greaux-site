@@ -84,7 +84,6 @@
       name.textContent = panel.querySelector('.case-label').textContent;
       title.textContent = panel.dataset.previewTitle || panel.querySelector('h3').textContent;
       summary.textContent = panel.dataset.previewSummary;
-      preview.style.setProperty('--preview-accent', getComputedStyle(button).getPropertyValue('--accent'));
       button.setAttribute('data-previewing', '');
       button.setAttribute('aria-describedby', preview.id);
       preview.hidden = false;

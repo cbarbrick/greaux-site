@@ -135,17 +135,22 @@ html[data-motion="paused"] .brand-bubble { animation-play-state: paused; }
   box-shadow: 0 15px 24px -11px #39291468, 0 2px 5px #382d2226;
 }
 .brand-preview {
-  --card: #201e1b;
+  --card-top: #27282b;
+  --card-bottom: #080809;
   position: absolute;
   z-index: 5;
   box-sizing: border-box;
   width: min(238px, calc(100vw - 24px));
   padding: 16px 18px 17px;
-  border: 1px solid #ffffff18;
+  border: 1px solid #171719;
   border-radius: 15px;
-  background: var(--card);
-  color: #fffaf0;
-  box-shadow: 0 12px 32px -9px #2c211c50, 0 2px 6px #281b0b22;
+  background:
+    radial-gradient(ellipse at 23% -34%, #ffffff32 0%, transparent 62%),
+    linear-gradient(168deg, #ffffff0e 0%, transparent 43%),
+    linear-gradient(180deg, var(--card-top), #18181b 30%, #0b0b0d 56%, var(--card-bottom) 95%);
+  color: #fafafa;
+  box-shadow: inset 0 1px 0 #ffffff38, inset 1px 0 0 #ffffff0b,
+              0 12px 30px -9px #0006, 0 2px 5px #0003;
   text-align: left;
 }
 .brand-preview[hidden] { display: none; }
@@ -166,31 +171,20 @@ html[data-motion="paused"] .brand-bubble { animation-play-state: paused; }
   height: 10px;
   translate: -50% 0;
   rotate: 45deg;
-  background: var(--card);
+  background: var(--card-bottom);
 }
 .brand-preview[data-side="below"]::before { top: -12px; bottom: auto; }
-.brand-preview[data-side="below"]::after { top: -5px; bottom: auto; }
+.brand-preview[data-side="below"]::after { top: -5px; bottom: auto; background: var(--card-top); }
 .preview-brand {
-  display: flex;
-  align-items: center;
-  gap: 7px;
+  display: block;
   margin-bottom: 8px;
   font: 650 11px/1.3 var(--sans);
   letter-spacing: .08em;
   text-transform: uppercase;
-  color: #e3dbc9;
-}
-.preview-brand::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  flex: none;
-  border: 1px solid #ffffff5c;
-  border-radius: 50%;
-  background: var(--preview-accent);
+  color: #dfdfe2;
 }
 .preview-title { display: block; font: 650 24px/1.08 var(--sans); letter-spacing: -.045em; }
-.preview-summary { display: block; margin-top: 7px; color: #ece5d9; font: 450 14px/1.4 var(--sans); }
+.preview-summary { display: block; margin-top: 7px; color: #e3e3e6; font: 450 14px/1.4 var(--sans); }
 @media (prefers-reduced-motion: reduce) {
   .brand-bubble[data-previewing] { scale: 1; }
 }
