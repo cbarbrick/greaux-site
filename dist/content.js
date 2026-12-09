@@ -7,7 +7,8 @@
   const brandSelect = brandFilter.querySelector('select');
   const groups = [...document.querySelectorAll('[data-work-group]')];
   const brandNames = {
-    ripit: 'RIPIT', motion: 'MOTION', amazon: 'Amazon', disney: 'Disney+ × Amazon',
+    ripit: 'RIPIT', motion: 'MOTION', amazon: 'Amazon', disney: 'Disney+',
+    firetv: 'Amazon Fire TV', marvel: 'Marvel Studios',
     popsecret: 'Pop Secret', genaya: 'Genaya'
   };
   const descriptions = {
@@ -22,7 +23,9 @@
     else if (!Object.hasOwn(descriptions, category)) category = 'all';
     let total = 0;
     cards.forEach(card => {
-      card.hidden = (category !== 'all' && card.dataset.category !== category) || (brand && card.dataset.brand !== brand);
+      const creditedBrands = [card.dataset.brand, ...(card.dataset.partners || '').split(' ')];
+      card.hidden = (category !== 'all' && card.dataset.category !== category) ||
+        Boolean(brand && !creditedBrands.includes(brand));
       if (!card.hidden) total++;
     });
     groups.forEach(group => { group.hidden = !group.querySelector('.content-card:not([hidden])'); });

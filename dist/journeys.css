@@ -51,7 +51,7 @@
 .brand-bubble[data-brand=motion] img{width:108%;max-width:none}
 .brand-bubble[data-brand=amazon]{--bubble-accent:#ff9900;background:#fff;padding:20px;animation-delay:-3s}
 .brand-bubble[data-brand=theo]{--bubble-accent:#4f694f;background:#4f694f;padding:22px;animation-delay:-5s}
-.brand-bubble[data-brand=seveneleven]{--bubble-accent:#147350;grid-column:2;top:24px;display:flex;flex-direction:column;justify-content:center;gap:7px;padding:20px;background:#fff;animation-delay:-3.5s}
+.brand-bubble[data-brand=seveneleven]{--bubble-accent:#147350;display:flex;flex-direction:column;justify-content:center;gap:7px;padding:20px;background:#fff;animation-delay:-3.5s}
 .brand-bubble[data-brand=seveneleven] img{width:72px;max-width:65%;height:auto;max-height:76%}
 .seveneleven-country{color:#147350;font-size:11px;font-weight:650;letter-spacing:.15em;line-height:1;text-transform:uppercase}
 
@@ -121,4 +121,24 @@
 @media(max-width:620px){.journey-hero.hero-tiger::after{background:linear-gradient(180deg,transparent 18%,#000a 50%,transparent 80%)}}
 @media(prefers-reduced-motion:reduce){.service-track,.brand-bubble{animation:none}.service-window{overflow:visible;mask-image:none}.service-track{width:auto}.service-set{flex-wrap:wrap;gap:10px 20px}.service-set[aria-hidden=true]{display:none}.service-set li::after{display:none}.service-set a{font-family:var(--sans);font-size:16px;font-weight:550}.motion-setting{display:none}.brand-bubble{transition:none}}
 
-@media(max-width:620px){.brand-bubble[data-brand=seveneleven]{grid-column:1/-1;width:calc((100% - 30px)/2);padding:17px;top:0}.brand-bubble[data-brand=seveneleven] img{width:66px}}
+@media(max-width:620px){.brand-bubble[data-brand=seveneleven]{padding:17px}.brand-bubble[data-brand=seveneleven] img{width:66px}}
+
+/* Keep the expanded partner selector compact enough to scan on a phone. */
+.brand-orbit {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px 12px;
+}
+.brand-orbit .brand-bubble { top: auto; }
+.brand-bubble:has(.partner-name) { padding: 8px; }
+.partner-name {
+  color: var(--ink);
+  font: 650 clamp(12px, 1.15vw, 17px)/1.18 var(--sans);
+  text-align: center;
+}
+.brand-bubble[data-brand=genaya] { --bubble-accent: #5725c7; padding: 16%; }
+.case-films { display: flex; flex-wrap: wrap; gap: 0 20px; }
+@media (max-width: 620px) {
+  .brand-orbit { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+  .brand-orbit .brand-bubble { max-width: 100px; }
+  .partner-name { font-size: clamp(11px, 3.2vw, 14px); }
+}
