@@ -101,6 +101,7 @@
 .partner-badge[data-mark="theo"] { background: #4f694f; }
 .partner-badge[data-mark="popsecret"] { background: #0054a6; }
 .partner-badge[data-mark="squatch"] { background: #ead7b1; }
+.partner-badge[data-mark="genaya"] img { scale: 1.16; }
 .partner-badge[data-mark="seveneleven"] img { width: 46%; }
 .partner-badge[data-mark="barstool"] img,
 .partner-badge[data-mark="lsu"] img,
