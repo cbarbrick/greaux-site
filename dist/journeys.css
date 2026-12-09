@@ -35,6 +35,7 @@
 .brand-proof-heading p{font-size:16px;line-height:1.6;max-width:240px;margin:0}
 .brand-proof-layout{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
 .brand-orbit {
+  align-self: start;
   position: relative;
   isolation: isolate;
   width: min(100%, 620px);

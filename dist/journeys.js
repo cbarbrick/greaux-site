@@ -8,7 +8,8 @@
   });
   function setupBrandOrbit(orbit) {
     const bubbles = [...orbit.querySelectorAll('.brand-bubble')];
-    const panels = new Map([...document.querySelectorAll('.brand-detail')].map(panel => [panel.dataset.case, panel]));
+    const panelGroup = orbit.parentElement.querySelector('.brand-case-panels');
+    const panels = new Map([...panelGroup.querySelectorAll('.brand-detail')].map(panel => [panel.dataset.case, panel]));
     const preview = orbit.querySelector('.brand-preview');
     const name = preview.querySelector('.preview-brand');
     const title = preview.querySelector('.preview-title');
@@ -18,15 +19,25 @@
     let active = null;
     let hovered = null;
     let focused = null;
+    let pinned = null;
+    let displayed = null;
     let timer;
     let layoutFrame;
 
-    function selectBrand(id) {
-      bubbles.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.brand === id)));
+    function showDetails(id) {
+      if (displayed === id) return;
+      displayed = id;
+      panelGroup.hidden = id === null;
       panels.forEach((panel, key) => {
         panel.hidden = key !== id;
         if (panel.hidden) panel.querySelectorAll('iframe').forEach(frame => frame.remove());
       });
+    }
+
+    function pinBrand(id) {
+      pinned = id;
+      bubbles.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.brand === id)));
+      showDetails(id);
     }
 
     function hidePreview() {
@@ -50,6 +61,7 @@
       const anchor = active.getBoundingClientRect();
       if (anchor.bottom <= 0 || anchor.top >= window.innerHeight) {
         dismissPreview();
+        if (!panelGroup.matches(':hover, :focus-within')) showDetails(pinned);
         return;
       }
       const bounds = orbit.getBoundingClientRect();
@@ -77,6 +89,7 @@
 
     function showPreview(button) {
       clearTimeout(timer);
+      showDetails(button.dataset.brand);
       if (active === button) return;
       hidePreview();
       const panel = panels.get(button.dataset.brand);
@@ -94,10 +107,17 @@
       clearTimeout(timer);
       timer = setTimeout(() => {
         if (!preview.hidden && preview.matches(':hover')) return;
+        if (!panelGroup.hidden && panelGroup.matches(':hover, :focus-within')) {
+          hidePreview();
+          return;
+        }
         const next = hovered || focused;
         if (next) showPreview(next);
-        else hidePreview();
-      }, 200);
+        else {
+          hidePreview();
+          showDetails(pinned);
+        }
+      }, 360);
     }
 
     bubbles.forEach(button => {
@@ -126,9 +146,11 @@
       });
       button.addEventListener('click', event => {
         dismissPreview();
-        selectBrand(button.dataset.brand);
+        const id = button.dataset.brand;
+        const opensClip = button.hasAttribute('data-lsu-clip');
+        pinBrand(pinned === id && !opensClip ? null : id);
         const touch = event.pointerType === 'touch' || (!canHover.matches && event.detail > 0);
-        if (touch && !button.hasAttribute('data-lsu-clip')) {
+        if (touch && pinned && !opensClip) {
           const panel = panels.get(button.dataset.brand);
           if (panel.getBoundingClientRect().top > window.innerHeight - 120) {
             const animate = !reduceMotion.matches && document.documentElement.dataset.motion !== 'paused';
@@ -140,16 +162,34 @@
 
     preview.addEventListener('pointerenter', () => clearTimeout(timer));
     preview.addEventListener('pointerleave', settlePreview);
+    // Keep the case available while its links or embedded media are in use.
+    panelGroup.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'touch') hidePreview();
+    });
+    panelGroup.addEventListener('pointerleave', settlePreview);
+    panelGroup.addEventListener('focusin', hidePreview);
+    panelGroup.addEventListener('focusout', settlePreview);
+
+    function clearSelection() {
+      dismissPreview();
+      pinBrand(null);
+    }
+
     document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') dismissPreview();
+      if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return;
+      if (panelGroup.contains(document.activeElement)) {
+        bubbles.find(button => button.dataset.brand === displayed)?.focus({ preventScroll: true });
+      }
+      clearSelection();
     });
     document.addEventListener('pointerdown', event => {
-      if (!orbit.contains(event.target)) dismissPreview();
+      if (orbit.contains(event.target) || panelGroup.contains(event.target) || event.target.closest('dialog[open]')) return;
+      clearSelection();
     });
     window.addEventListener('scroll', schedulePosition, { passive: true });
     window.addEventListener('resize', schedulePosition);
     const fromUrl = new URLSearchParams(location.search).get('case');
-    selectBrand(panels.has(fromUrl) ? fromUrl : 'ripit');
+    pinBrand(panels.has(fromUrl) ? fromUrl : null);
   }
 
   const orbit = document.querySelector('.brand-orbit');
