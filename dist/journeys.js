@@ -18,7 +18,6 @@
     let active = null;
     let hovered = null;
     let focused = null;
-    let overCard = false;
     let timer;
     let layoutFrame;
 
@@ -37,7 +36,6 @@
         active.removeAttribute('aria-describedby');
       }
       active = null;
-      overCard = false;
       preview.hidden = true;
     }
 
@@ -96,7 +94,7 @@
     function settlePreview() {
       clearTimeout(timer);
       timer = setTimeout(() => {
-        if (overCard) return;
+        if (!preview.hidden && preview.matches(':hover')) return;
         const next = hovered || focused;
         if (next) showPreview(next);
         else hidePreview();
@@ -108,7 +106,9 @@
         if (!canHover.matches || event.pointerType === 'touch') return;
         hovered = button;
         clearTimeout(timer);
-        timer = setTimeout(() => showPreview(button), active ? 60 : 140);
+        timer = setTimeout(() => {
+          if (hovered === button && button.matches(':hover')) showPreview(button);
+        }, active ? 60 : 140);
       });
       button.addEventListener('pointerleave', () => {
         if (hovered !== button) return;
@@ -139,14 +139,8 @@
       });
     });
 
-    preview.addEventListener('pointerenter', () => {
-      overCard = true;
-      clearTimeout(timer);
-    });
-    preview.addEventListener('pointerleave', () => {
-      overCard = false;
-      settlePreview();
-    });
+    preview.addEventListener('pointerenter', () => clearTimeout(timer));
+    preview.addEventListener('pointerleave', settlePreview);
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape') dismissPreview();
     });

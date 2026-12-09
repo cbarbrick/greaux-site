@@ -126,6 +126,7 @@ html[data-motion="paused"] .brand-bubble { animation-play-state: paused; }
   .brand-instructions .touch-hint { display: none; }
 }
 .brand-bubble {
+  user-select: none;
   transition: scale 160ms ease-out, box-shadow 160ms ease-out;
 }
 .brand-bubble[data-previewing] {
