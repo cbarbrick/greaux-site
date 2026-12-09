@@ -17,6 +17,8 @@
     const canHover = window.matchMedia('(any-hover: hover) and (any-pointer: fine)');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let active = null;
+    let previewBounds = null;
+    let readingPreview = false;
     let hovered = null;
     let focused = null;
     let pinned = null;
@@ -47,6 +49,8 @@
         active.removeAttribute('aria-describedby');
       }
       active = null;
+      previewBounds = null;
+      readingPreview = false;
       preview.hidden = true;
     }
 
@@ -73,6 +77,7 @@
       const left = Math.max(inset, Math.min(mid - width / 2, document.documentElement.clientWidth - width - inset));
       const above = anchor.top >= height + gap + inset || anchor.top > window.innerHeight - anchor.bottom;
       const top = above ? anchor.top - height - gap : anchor.bottom + gap;
+      previewBounds = { left, top, right: left + width, bottom: top + height };
       preview.style.left = (left - bounds.left) + 'px';
       preview.style.top = (top - bounds.top) + 'px';
       preview.style.setProperty('--arrow', Math.max(16, Math.min(width - 16, mid - left)) + 'px');
@@ -106,7 +111,7 @@
     function settlePreview() {
       clearTimeout(timer);
       timer = setTimeout(() => {
-        if (!preview.hidden && preview.matches(':hover')) return;
+        if (readingPreview && !hovered) return;
         if (!panelGroup.hidden && panelGroup.matches(':hover, :focus-within')) {
           hidePreview();
           return;
@@ -160,8 +165,24 @@
       });
     });
 
-    preview.addEventListener('pointerenter', () => clearTimeout(timer));
-    preview.addEventListener('pointerleave', settlePreview);
+    // The card is transparent to clicks. Keep it readable over open space,
+    // while the actual logo under the pointer gets its own hover and click.
+    document.addEventListener('pointermove', event => {
+      if (!previewBounds || event.pointerType === 'touch') return;
+      const { left, right, top, bottom } = previewBounds;
+      const inside = !event.target.closest('.brand-bubble') &&
+        event.clientX >= left && event.clientX <= right &&
+        event.clientY >= top && event.clientY <= bottom;
+      if (inside === readingPreview) return;
+      readingPreview = inside;
+      if (!hovered) settlePreview();
+    }, { passive: true });
+    document.addEventListener('pointerout', event => {
+      if (readingPreview && !event.relatedTarget) {
+        readingPreview = false;
+        settlePreview();
+      }
+    });
     // Keep the case available while its links or embedded media are in use.
     panelGroup.addEventListener('pointerenter', event => {
       if (event.pointerType !== 'touch') hidePreview();
