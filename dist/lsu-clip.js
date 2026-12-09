@@ -14,7 +14,7 @@
     if (dialog.open) return;
     trigger = event.currentTarget;
     const frame = document.createElement('iframe');
-    frame.title = 'I wanna hire you — Nick Nayersina at LSU';
+    frame.title = dialog.querySelector('#lsu-clip-title').textContent;
     frame.src = 'https://www.youtube-nocookie.com/embed/tJeMzQYhNhs?start=582&end=588&autoplay=1&playsinline=1&rel=0';
     frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     frame.allowFullscreen = true;
