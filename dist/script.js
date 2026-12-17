@@ -16,7 +16,7 @@ const form = document.querySelector('#inquiry-form');
 if (form) {
   const callRequest = new URLSearchParams(location.search).get('intent') === 'call';
   if (callRequest) {
-    document.title = 'Book a Call — Greaux';
+    document.title = 'Book a Call · Greaux';
     document.querySelector('#contact-title').innerHTML = 'LET’S<br>TALK.';
     document.querySelector('.contact-page-intro > p').textContent = 'Meet Dylan & Charlotte. We’ll confirm your time by email.';
     document.querySelector('#inquiry-title').textContent = 'Request a call';
@@ -37,7 +37,7 @@ form.addEventListener('submit', event => {
   if (!name || !project) { const field = form.elements[!name ? 'name' : 'project']; field.setCustomValidity('Please add a little more detail.'); field.reportValidity(); field.addEventListener('input', () => field.setCustomValidity(''), { once: true }); return; }
   inquiryText = `Hi Dylan and Charlotte,\n\nI’d love to talk about a project.\n\nName: ${name}\nEmail: ${email}\nBusiness / brand / creator: ${company || 'To be discussed'}\nInterested in: ${services}\n\n${project}\n\nLooking forward to connecting,\n${name}`;
   if (callRequest) inquiryText = inquiryText.replace('I’d love to talk about a project.', 'I’d love to book an introductory call. Please confirm a time by email.');
-  const subject = `${callRequest ? 'Greaux intro call' : 'Let’s Greaux'} — ${company || name}`;
+  const subject = `${callRequest ? 'Greaux intro call' : 'Let’s Greaux'} · ${company || name}`;
   const mailto = `mailto:dylan@garciasocial.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(inquiryText)}`;
   document.querySelector('#open-draft').href = mailto;
   document.querySelector('#copy-status').textContent = '';

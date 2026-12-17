@@ -156,18 +156,6 @@ html[data-motion="paused"] .brand-bubble { animation-play-state: paused; }
   text-align: left;
 }
 .brand-preview[hidden] { display: none; }
-.brand-preview::after {
-  content: "";
-  position: absolute;
-  bottom: -5px;
-  left: var(--arrow);
-  width: 10px;
-  height: 10px;
-  translate: -50% 0;
-  rotate: 45deg;
-  background: var(--card-bottom);
-}
-.brand-preview[data-side="below"]::after { top: -5px; bottom: auto; background: var(--card-top); }
 .preview-brand {
   display: block;
   margin-bottom: 8px;

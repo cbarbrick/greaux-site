@@ -80,7 +80,6 @@
       previewBounds = { left, top, right: left + width, bottom: top + height };
       preview.style.left = (left - bounds.left) + 'px';
       preview.style.top = (top - bounds.top) + 'px';
-      preview.style.setProperty('--arrow', Math.max(16, Math.min(width - 16, mid - left)) + 'px');
       preview.dataset.side = above ? 'above' : 'below';
     }
 
@@ -220,7 +219,7 @@
     if (holder.querySelector('iframe')) return;
     const frame = document.createElement('iframe');
     frame.src = button.dataset.embed;
-    frame.title = 'Dylan and Charlotte — Disney+ paid social promotion';
+    frame.title = 'Dylan and Charlotte · Disney+ paid social promotion';
     frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
     frame.allowFullscreen = true;
     frame.referrerPolicy = 'strict-origin-when-cross-origin';

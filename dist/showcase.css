@@ -7,7 +7,7 @@
 .showcase-row-title h3,.work-group-title{font-family:var(--sans);font-size:23px;line-height:1.2;letter-spacing:-.035em;font-weight:550;margin:0}
 .showcase-controls{display:flex;align-items:center;gap:8px}
 .showcase-position{font-size:12px;font-variant-numeric:tabular-nums;color:#756c5d;margin-right:10px;white-space:nowrap}
-.showcase-controls button{display:grid;place-items:center;width:44px;height:44px;flex:none;border:1px solid #bcb19d;border-radius:50%;background:transparent;color:#111;font:24px var(--sans);cursor:pointer;transition:background .18s,color .18s}
+.showcase-controls button{display:grid;place-items:center;min-width:64px;min-height:44px;padding:10px 16px;flex:none;border:1px solid #bcb19d;border-radius:999px;background:transparent;color:#111;font:500 13px var(--sans);cursor:pointer;transition:background .18s,color .18s}
 .showcase-controls button:hover:not(:disabled){background:#111;color:var(--cream)}
 .showcase-controls button:disabled{opacity:.28;cursor:default}
 .showcase-controls button:focus-visible,.showcase-track:focus-visible,.brand-filter select:focus-visible{outline:2px solid #111;outline-offset:4px}
@@ -48,9 +48,9 @@
 @media(max-width:1000px){.showcase-track{grid-auto-columns:calc((100% - 40px)/2.4)}.showcase-caption{gap:10px}.showcase-brand-icon{width:48px;height:42px;padding:7px}}
 @media(max-width:600px){
  .showcase{padding-block:42px 48px}.showcase .compact-section-heading{margin-bottom:30px;gap:20px}
- .showcase-row+.showcase-row{margin-top:34px}.showcase-row-head{gap:8px;margin-bottom:15px}
+ .showcase-row+.showcase-row{margin-top:34px}.showcase-row-head{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:15px}
  .showcase-row-title{gap:9px}.showcase-row-title h3{font-size:18px;max-width:210px}
- .showcase-controls{gap:6px}.showcase-position{display:none}.showcase-controls button{width:40px;height:40px;font-size:22px}
+ .showcase-controls{gap:6px}.showcase-position{display:none}.showcase-controls button{min-height:44px;padding:10px 14px;font-size:12px}
  .showcase-track{grid-auto-columns:80%;gap:14px;padding-bottom:15px}
  .showcase-result strong{font-size:36px}.showcase-note{font-size:11px;margin-top:22px}
  .showcase-caption h3{font-size:16px}.showcase-caption p{font-size:12px}
