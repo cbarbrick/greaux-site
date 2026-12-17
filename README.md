@@ -2,7 +2,7 @@
 
 Website for Greaux — Dylan and Charlotte, two social-first, AI-forward creatives.
 
-Live website: https://greaux.vercel.app
+Live website: https://greauxmedia.com
 
 Editing repository: https://github.com/cbarbrick/greaux-site
 
