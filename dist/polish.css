@@ -18,14 +18,14 @@
 .brand-detail>p{font-size:17px;line-height:1.5}
 .brand-detail .case-link{align-self:flex-start}
 .case-list li{font-size:14px;padding:8px 12px;background:#ffffff70;border-color:#d5cbb9}
-.experience-invitation{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:32px;padding:36px 40px;border-radius:16px;background:var(--ink);color:var(--cream)}
+.experience-invitation{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:32px;padding:36px 40px;border-radius:16px;background:var(--surface);color:var(--ink)}
 .experience-invitation h3{font-family:'Anton','Impact',sans-serif;font-size:clamp(36px,4vw,54px);font-weight:400;line-height:1.08;letter-spacing:-.015em;text-transform:uppercase;margin:0}
 .experience-invitation-copy{max-width:430px;min-width:0}
 .experience-invitation-copy p{font-size:17px;line-height:1.55;margin:0 0 22px}
 .experience-invitation-link{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;min-height:48px;padding:13px 20px;border:1px solid var(--cream);border-radius:999px;background:var(--cream);color:var(--ink);font-size:15px;font-weight:600;line-height:1.4}
 .experience-invitation-link svg{flex:0 0 20px}
 .experience-invitation-link:hover{background:#fff;border-color:#fff}
-.experience-invitation-link:focus-visible{outline:2px solid var(--cream);outline-offset:5px}
+.experience-invitation-link:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
 @media(max-width:700px){.experience-invitation{grid-template-columns:1fr;gap:20px;padding:28px 24px;margin-top:28px}.experience-invitation h3{font-size:clamp(32px,9vw,44px)}.experience-invitation-copy{max-width:460px}.experience-invitation-copy p{font-size:16px;margin-bottom:20px}.experience-invitation-link{width:100%;max-width:300px;gap:12px}}
 .home-selected{padding-block:56px 72px;border-top:1px solid var(--line)}
 .compact-section-heading{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
@@ -82,7 +82,7 @@
 .growth-process h2{font-size:clamp(44px,5vw,68px)}
 .growth-steps{margin-top:34px;gap:36px}
 .growth-steps>li::before{display:none}
-.growth-steps>li{border-top:1px solid #ffffff45;padding-top:24px}
+.growth-steps>li{border-top:1px solid var(--line);padding-top:24px}
 .growth-steps h3{font-size:27px;margin-bottom:12px}
 .growth-steps p{font-size:18px;line-height:1.5}
 .growth-brand{border-radius:14px;overflow:hidden}
@@ -92,8 +92,8 @@
 .work-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px}
 .work-tabs a{font-size:14px;line-height:1.4;padding:10px 18px;border:1px solid var(--line);border-radius:24px}
 .work-tabs a[aria-current=page]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
-.page-experience .work-tabs a[aria-current=page]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
-.page-experience .work-tabs a{border-color:#ffffff60}
+.page-experience .work-tabs a[aria-current=page]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.page-experience .work-tabs a{border-color:var(--line)}
 .content-intro{padding-block:48px 30px}
 .content-intro .page-title{font-size:clamp(64px,7vw,96px)}
 .content-intro .page-intro{margin-bottom:30px}
