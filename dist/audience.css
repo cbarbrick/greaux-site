@@ -83,5 +83,6 @@
 @media(max-width:900px){.audience-brand-hero h1{font-size:clamp(60px,9vw,82px)}}
 @media(max-width:620px){.audience-brand-hero h1{font-size:clamp(44px,11.8vw,68px)}}
 
-/* Keep creator service headings aligned after removing their labels. */
-.page-creators .audience-service-grid h3{margin-top:0}
+/* Keep service headings aligned after removing their labels. */
+:is(.page-creators,.page-brands) .audience-service-grid h3{margin-top:0}
+.page-brands .audience-service-grid p{grid-row:auto;margin-bottom:0}
