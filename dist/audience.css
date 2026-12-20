@@ -85,4 +85,4 @@
 
 /* Keep service headings aligned after removing their labels. */
 :is(.page-creators,.page-brands) .audience-service-grid h3{margin-top:0}
-.page-brands .audience-service-grid p{grid-row:auto;margin-bottom:0}
+:is(.page-creators,.page-brands) .audience-service-grid p{grid-row:auto;margin-bottom:0}

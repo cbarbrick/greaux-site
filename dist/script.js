@@ -18,9 +18,8 @@ if (form) {
   if (callRequest) {
     document.title = 'Book a Call · Greaux';
     document.querySelector('#contact-title').innerHTML = 'LET’S<br>TALK.';
-    document.querySelector('.contact-page-intro > p').textContent = 'Meet Dylan & Charlotte. We’ll confirm your time by email.';
     document.querySelector('#inquiry-title').textContent = 'Request a call';
-    document.querySelector('.dialog-intro').textContent = 'Your goals, availability, and time zone.';
+    form.querySelector('.form-note').textContent = 'Opens your email app. We’ll confirm your time by email.';
     form.elements.project.placeholder = 'Your goals, preferred dates or times, and time zone.';
     form.querySelector('[type=submit]').textContent = 'Draft call request';
   }
