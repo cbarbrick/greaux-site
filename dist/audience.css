@@ -86,3 +86,20 @@
 /* Keep service headings aligned after removing their labels. */
 :is(.page-creators,.page-brands) .audience-service-grid h3{margin-top:0}
 :is(.page-creators,.page-brands) .audience-service-grid p{grid-row:auto;margin-bottom:0}
+
+/* Business inquiries start with the visitor's challenge. */
+.audience-brand-hero{align-items:start}
+.audience-brand-hero h1{font-size:clamp(42px,4.6vw,66px);line-height:1.12}
+.audience-brand-hero .audience-proof{padding-top:8px}
+#business-intake-form{margin-top:30px;gap:22px}
+.business-options{display:grid;gap:10px;min-width:0}
+.business-options label{position:relative;display:flex;flex-direction:row;align-items:center;gap:14px;padding:17px 18px;border:1px solid var(--line);border-radius:12px;background:#ffffff40;cursor:pointer;font-size:16px;font-weight:500;line-height:1.45}
+.business-options label:hover{background:#ffffff70;border-color:#8b8171}
+.business-options label:has(input:checked){background:var(--surface);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.business-options input[type=radio]{appearance:auto;flex:0 0 19px;width:19px;height:19px;min-height:0;margin:0;padding:0;accent-color:var(--ink)}
+#business-intake-form .business-details{display:block;font-size:15px;font-weight:500;line-height:1.5}
+#business-details-optional{color:var(--muted);font-weight:400}
+#business-details{display:block;margin-top:10px;background:#fffaf0;border:1px solid #8b8171;border-radius:10px;padding:14px;font-size:16px;line-height:1.5;min-height:110px}
+#business-intake-form .business-continue{justify-self:start;border:0}
+@media(max-width:900px){.audience-brand-hero .audience-proof{padding-top:0}.audience-brand-hero h1{font-size:clamp(42px,7.5vw,64px)}}
+@media(max-width:620px){.audience-brand-hero h1{font-size:clamp(35px,9.7vw,54px)}#business-intake-form{margin-top:24px}.business-options label{padding:15px;gap:12px;font-size:16px}#business-intake-form .business-continue{width:100%;justify-content:center}}

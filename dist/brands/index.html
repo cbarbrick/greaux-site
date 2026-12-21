@@ -23,7 +23,8 @@
   <title>Brand Strategy, Content &amp; Distribution · Greaux</title>
   <link rel="stylesheet" href="/journeys.css?v=clean-1">
   <link rel="stylesheet" href="/polish.css?v=sand-1">
-  <link rel="stylesheet" href="/audience.css?v=cleanup-3">
+  <link rel="stylesheet" href="/audience.css?v=business-intake-1">
+  <script src="/business-inquiry.js?v=1" defer></script>
 </head>
 <body class="page-brands">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -38,12 +39,18 @@
     <section class="audience-hero audience-brand-hero wrap" aria-labelledby="brand-title">
       <div class="audience-hero-copy">
 
-        <h1 id="brand-title">Build demand.<br>Grow your<br>brand.</h1>
-        <p class="audience-lead">Give people a reason to notice your brand and a clear next step. We combine social content, creator campaigns, paid media, and distribution with the websites and follow-up that support sales.</p>
-        <div class="audience-hero-actions">
-          <a class="growth-button" href="/contact/?intent=call">Book a strategy call</a>
-          <a class="audience-text-link" href="#brand-approach">See the process</a>
-        </div>
+        <h1 id="brand-title">What challenges<br>are you facing?</h1>
+        <form id="business-intake-form" action="/contact/" method="get">
+          <fieldset class="business-options" aria-labelledby="brand-title">
+            <label><input type="radio" name="challenge" value="distribution" required><span>I have a lot of content but don’t know how to distribute it.</span></label>
+            <label><input type="radio" name="challenge" value="campaign"><span>I’m preparing for a big moment.</span></label>
+            <label><input type="radio" name="challenge" value="paid-social"><span>I have good ad sets, but they aren’t running properly.</span></label>
+            <label><input type="radio" name="challenge" value="consulting"><span>Everything is going well. I’m just not hitting the numbers I want.</span></label>
+            <label><input type="radio" name="challenge" value="other"><span>Other</span></label>
+          </fieldset>
+          <label class="business-details" for="business-details">Explain here <span id="business-details-optional">(optional)</span><textarea id="business-details" rows="3" maxlength="2000"></textarea></label>
+          <button class="growth-button business-continue" type="submit">Continue</button>
+        </form>
 
       </div>
       <div class="audience-proof" aria-label="Selected brand work">
