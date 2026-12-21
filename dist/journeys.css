@@ -96,6 +96,8 @@
 .brand-bubble[data-brand="lsu"] { --x: 73%; --y: 73.28%; --size: 24%; --surface: #1e2934; --accent: #5b4173; --logo: 100%; --phase: -7.6s; }
 .brand-bubble[data-brand="popsecret"] { --x: 30%; --y: 89.66%; --size: 21%; --surface: #0054a6; --accent: #0054a6; --logo: 89%; --phase: -8.6s; }
 .brand-bubble[data-brand="squatch"] { --x: 59%; --y: 89.66%; --size: 19%; --surface: #ead7b1; --accent: #785733; --logo: 86%; --phase: -4.0s; }
+.brand-bubble[data-brand="triumph"] { --x: 87%; --y: 89.66%; --size: 18%; --surface: #f3ead8; --accent: #000; --phase: -2.7s; }
+.brand-bubble .brand-name-wordmark { font-family: var(--sans); font-size: clamp(10px, 1.7vw, 20px); font-weight: 700; letter-spacing: -.04em; line-height: 1.1; }
 /* Balance the red lettering inside the circle, including the two dots above it. */
 .brand-bubble[data-brand="ripit"] img { translate: 2.5% -6.7%; }
 .brand-bubble[data-brand="genaya"] img { scale: 1.16; }
