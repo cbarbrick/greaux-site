@@ -12,7 +12,7 @@
   const brandNames = {
     ripit: 'RIPIT', motion: 'MOTION', amazon: 'Amazon', disney: 'Disney+',
     firetv: 'Amazon Fire TV', marvel: 'Marvel Studios',
-    popsecret: 'Pop Secret', genaya: 'Genaya'
+    popsecret: 'Pop Secret', genaya: 'Genaya', polymarket: 'Polymarket'
   };
   const descriptions = creatorGallery ? {
     all: 'Personal content and brand deals from Dylan and Charlotte.',
