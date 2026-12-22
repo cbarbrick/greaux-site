@@ -1,7 +1,7 @@
 (() => {
-  const chooser = document.querySelector('#business-chooser');
+  const chooser = document.querySelector('#business-chooser, #creator-chooser');
   if (chooser && typeof chooser.showModal === 'function') {
-    const openers = [...document.querySelectorAll('[data-open-business-chooser]')];
+    const openers = [...document.querySelectorAll('[data-open-business-chooser], [data-open-creator-chooser]')];
     let returnFocus = openers[0];
     const openChooser = () => {
       if (chooser.open) return;
@@ -40,6 +40,12 @@
   }
 
   const challenges = {
+    'creator-ideas': { text: 'I’m looking for better content ideas and hooks.', service: 'Social strategy' },
+    'creator-distribution': { text: 'I have content, but need more people to see it.', service: 'Mass media distribution' },
+    'creator-brand-deals': { text: 'I want brand deals and UGC opportunities.', service: 'Creator partnerships' },
+    'creator-growth': { text: 'I’m posting consistently, but my growth has stalled.', service: 'Growth consulting' },
+    'creator-getting-started': { text: 'I’m just getting started.', service: 'Social strategy' },
+    'creator-other': { text: 'I’d like help finding the right support for my content.', service: null },
     distribution: { text: 'I have a lot of content but don’t know how to distribute it.', service: 'Mass media distribution' },
     campaign: { text: 'I’m preparing for a big moment.', service: 'Campaign planning' },
     'paid-social': { text: 'I have good ad sets, but they aren’t running properly.', service: 'Paid social' },
@@ -52,7 +58,8 @@
   if (!inquiry || !Object.hasOwn(challenges, challenge)) return;
 
   const selected = challenges[challenge];
-  if (!inquiry.elements.project.value) inquiry.elements.project.value = `Business challenge: ${selected.text}\n\n`;
+  const context = challenge.startsWith('creator-') ? 'Creator goal' : 'Business challenge';
+  if (!inquiry.elements.project.value) inquiry.elements.project.value = `${context}: ${selected.text}\n\n`;
   inquiry.querySelectorAll('input[name="service"]').forEach(input => {
     if (input.value === selected.service) input.checked = true;
   });

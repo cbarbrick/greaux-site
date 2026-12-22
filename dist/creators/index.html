@@ -24,6 +24,8 @@
   <link rel="stylesheet" href="/journeys.css?v=clean-1">
   <link rel="stylesheet" href="/polish.css?v=sand-1">
   <link rel="stylesheet" href="/audience.css?v=cleanup-3">
+  <link rel="stylesheet" href="/business.css?v=creator-popup-4">
+  <script src="/business-inquiry.js?v=4" defer></script>
 </head>
 <body class="page-creators">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -41,8 +43,8 @@
         <h1 id="creator-title">Your next<br>viral idea<br>starts here.</h1>
         <p class="audience-lead">We develop the ideas, hooks, and repeatable formats behind your next breakout. Then we help get that content seen through short-form clips, consistent publishing, and mass distribution tailored to your content.</p>
         <div class="audience-hero-actions">
-          <a class="growth-button" href="/contact/?intent=call">Book a strategy call</a>
-          <a class="audience-text-link" href="#creator-approach">See the process</a>
+          <a class="growth-button" href="/creators/services/" data-open-creator-chooser>Find the right support</a>
+          <a class="audience-text-link" href="/creators/services/">Explore all creator services</a>
         </div>
 
       </div>
@@ -123,5 +125,17 @@
     <nav class="footer-nav" aria-label="Footer navigation"><a href="/">Home</a><a href="/creators/" aria-current="page">For Creators</a><a href="/brands/">For Brands</a><a href="/content/">Work</a><a href="/about/">About</a><a href="/services/">Services</a><a href="/experience/">Experience</a><a href="/contact/">Contact</a></nav>
     <span>© <span id="year">2026</span> Greaux.</span>
   </footer>
+  <dialog class="business-chooser" id="creator-chooser" aria-labelledby="creator-chooser-title">
+    <form method="dialog" class="business-chooser-close"><button type="submit" aria-label="Close creator service chooser">Close</button></form>
+    <h2 id="creator-chooser-title">What do you<br>need help with?</h2>
+    <nav class="business-choices" aria-label="Find support for your content">
+      <a class="business-choice" href="/creators/content-ideas/">I’m looking for better content ideas and hooks.</a>
+      <a class="business-choice" href="/creators/content-distribution/">I have content, but need more people to see it.</a>
+      <a class="business-choice" href="/creators/brand-deals/">I want brand deals and UGC opportunities.</a>
+      <a class="business-choice" href="/creators/growth/">I’m posting consistently, but my growth has stalled.</a>
+      <a class="business-choice" href="/creators/getting-started/">I’m just getting started.</a>
+      <a class="business-choice" href="/creators/services/">Other</a>
+    </nav>
+  </dialog>
 </body>
 </html>
