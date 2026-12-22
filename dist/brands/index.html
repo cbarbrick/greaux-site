@@ -23,8 +23,9 @@
   <title>Brand Strategy, Content &amp; Distribution · Greaux</title>
   <link rel="stylesheet" href="/journeys.css?v=clean-1">
   <link rel="stylesheet" href="/polish.css?v=sand-1">
-  <link rel="stylesheet" href="/audience.css?v=business-intake-1">
-  <script src="/business-inquiry.js?v=1" defer></script>
+  <link rel="stylesheet" href="/audience.css?v=business-popup-2">
+  <link rel="stylesheet" href="/business.css?v=1">
+  <script src="/business-inquiry.js?v=2" defer></script>
 </head>
 <body class="page-brands">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -39,18 +40,12 @@
     <section class="audience-hero audience-brand-hero wrap" aria-labelledby="brand-title">
       <div class="audience-hero-copy">
 
-        <h1 id="brand-title">What challenges<br>are you facing?</h1>
-        <form id="business-intake-form" action="/contact/" method="get">
-          <fieldset class="business-options" aria-labelledby="brand-title">
-            <label><input type="radio" name="challenge" value="distribution" required><span>I have a lot of content but don’t know how to distribute it.</span></label>
-            <label><input type="radio" name="challenge" value="campaign"><span>I’m preparing for a big moment.</span></label>
-            <label><input type="radio" name="challenge" value="paid-social"><span>I have good ad sets, but they aren’t running properly.</span></label>
-            <label><input type="radio" name="challenge" value="consulting"><span>Everything is going well. I’m just not hitting the numbers I want.</span></label>
-            <label><input type="radio" name="challenge" value="other"><span>Other</span></label>
-          </fieldset>
-          <label class="business-details" for="business-details">Explain here <span id="business-details-optional">(optional)</span><textarea id="business-details" rows="3" maxlength="2000"></textarea></label>
-          <button class="growth-button business-continue" type="submit">Continue</button>
-        </form>
+        <h1 id="brand-title">Build demand.<br>Grow your<br>brand.</h1>
+        <p class="audience-lead">Bring us the challenge. We’ll help you find the right mix of content, campaigns, distribution, and paid media to move your business forward.</p>
+        <div class="audience-hero-actions">
+          <a class="growth-button" href="/services/" data-open-business-chooser>Find the right service</a>
+          <a class="audience-text-link" href="/services/">Explore all services</a>
+        </div>
 
       </div>
       <div class="audience-proof" aria-label="Selected brand work">
@@ -130,5 +125,16 @@
     <nav class="footer-nav" aria-label="Footer navigation"><a href="/">Home</a><a href="/creators/">For Creators</a><a href="/brands/" aria-current="page">For Brands</a><a href="/content/">Work</a><a href="/about/">About</a><a href="/services/">Services</a><a href="/experience/">Experience</a><a href="/contact/">Contact</a></nav>
     <span>© <span id="year">2026</span> Greaux.</span>
   </footer>
+  <dialog class="business-chooser" id="business-chooser" aria-labelledby="business-chooser-title">
+    <form method="dialog" class="business-chooser-close"><button type="submit" aria-label="Close service chooser">Close</button></form>
+    <h2 id="business-chooser-title">What challenges<br>are you facing?</h2>
+    <nav class="business-choices" aria-label="Find a service for your business">
+      <a class="business-choice" href="/services/content-distribution/">I have a lot of content but don’t know how to distribute it.</a>
+      <a class="business-choice" href="/services/campaign-launches/">I’m preparing for a big moment.</a>
+      <a class="business-choice" href="/services/paid-social/">I have good ad sets, but they aren’t running properly.</a>
+      <a class="business-choice" href="/services/growth-consulting/">Everything is going well. I’m just not hitting the numbers I want.</a>
+      <a class="business-choice" href="/services/">Other</a>
+    </nav>
+  </dialog>
 </body>
 </html>

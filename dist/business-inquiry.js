@@ -1,68 +1,57 @@
 (() => {
-  const challenges = {
-    distribution: { text: 'I have a lot of content but don’t know how to distribute it.', service: 'Mass media distribution' },
-    campaign: { text: 'I’m preparing for a big moment.', service: 'Social strategy' },
-    'paid-social': { text: 'I have good ad sets, but they aren’t running properly.', service: 'Paid social' },
-    consulting: { text: 'Everything is going well. I’m just not hitting the numbers I want.', service: 'Social strategy' },
-    other: { text: 'Other', service: null }
-  };
-  const draftKey = 'greaux-business-inquiry';
-  const intake = document.querySelector('#business-intake-form');
-
-  if (intake) {
-    const details = document.querySelector('#business-details');
-    const optional = document.querySelector('#business-details-optional');
-    const updateRequired = () => {
-      details.required = intake.elements.challenge.value === 'other';
-      optional.hidden = details.required;
-      details.setCustomValidity('');
+  const chooser = document.querySelector('#business-chooser');
+  if (chooser && typeof chooser.showModal === 'function') {
+    const openers = [...document.querySelectorAll('[data-open-business-chooser]')];
+    let returnFocus = openers[0];
+    const openChooser = () => {
+      if (chooser.open) return;
+      chooser.showModal();
+      document.body.classList.add('modal-open');
+      chooser.querySelector('.business-choice').focus();
     };
-    intake.addEventListener('change', updateRequired);
-    window.addEventListener('pageshow', updateRequired);
-    details.addEventListener('input', () => details.setCustomValidity(''));
-    updateRequired();
-
-    intake.addEventListener('submit', event => {
+    openers.forEach(opener => opener.addEventListener('click', event => {
       event.preventDefault();
-      const challenge = intake.elements.challenge.value;
-      if (!Object.hasOwn(challenges, challenge)) return;
-      const notes = details.value.trim();
-      if (challenge === 'other' && !notes) {
-        details.setCustomValidity('Please tell us what you need help with.');
-        details.reportValidity();
-        return;
-      }
-      const next = new URL('/contact/', location.origin);
-      next.searchParams.set('challenge', challenge);
-      try {
-        sessionStorage.setItem(draftKey, JSON.stringify({ challenge, details: notes }));
-      } catch {
-        // A fragment keeps the notes out of server requests if storage is blocked.
-        next.hash = new URLSearchParams({ details: notes }).toString();
-      }
-      location.assign(next.href);
+      returnFocus = opener;
+      openChooser();
+    }));
+    chooser.addEventListener('close', () => {
+      document.body.classList.remove('modal-open');
+      returnFocus?.focus({ preventScroll: true });
     });
+    chooser.addEventListener('keydown', event => {
+      if (event.key !== 'Tab') return;
+      const controls = [...chooser.querySelectorAll('button:not([disabled]), a[href]')];
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+    chooser.addEventListener('click', event => {
+      const bounds = chooser.getBoundingClientRect();
+      if (event.target === chooser && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) chooser.close();
+    });
+    window.addEventListener('pageshow', event => { if (event.persisted) openChooser(); });
+    openChooser();
   }
 
+  const challenges = {
+    distribution: { text: 'I have a lot of content but don’t know how to distribute it.', service: 'Mass media distribution' },
+    campaign: { text: 'I’m preparing for a big moment.', service: 'Campaign planning' },
+    'paid-social': { text: 'I have good ad sets, but they aren’t running properly.', service: 'Paid social' },
+    consulting: { text: 'Everything is going well. I’m just not hitting the numbers I want.', service: 'Growth consulting' },
+    other: { text: 'I’d like help finding the right services for my business.', service: null }
+  };
   const inquiry = document.querySelector('#inquiry-form');
   const challenge = new URLSearchParams(location.search).get('challenge');
   if (!inquiry || !Object.hasOwn(challenges, challenge)) return;
 
-  let notes = '';
-  try {
-    const saved = JSON.parse(sessionStorage.getItem(draftKey));
-    if (saved?.challenge === challenge && typeof saved.details === 'string') notes = saved.details.slice(0, 2000);
-  } catch { /* The contact form still works when storage is unavailable. */ }
-  const fragment = new URLSearchParams(location.hash.slice(1));
-  if (fragment.has('details')) {
-    notes = fragment.get('details').slice(0, 2000);
-    history.replaceState(null, '', location.pathname + location.search);
-    try { sessionStorage.setItem(draftKey, JSON.stringify({ challenge, details: notes })); } catch {}
-  }
   const selected = challenges[challenge];
-  if (!inquiry.elements.project.value) {
-    inquiry.elements.project.value = `Business challenge: ${selected.text}${notes ? `\n\nDetails: ${notes}` : ''}`;
-  }
+  if (!inquiry.elements.project.value) inquiry.elements.project.value = `Business challenge: ${selected.text}\n\n`;
   inquiry.querySelectorAll('input[name="service"]').forEach(input => {
     if (input.value === selected.service) input.checked = true;
   });
