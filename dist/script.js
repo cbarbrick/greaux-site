@@ -53,7 +53,7 @@ form.addEventListener('submit', event => {
   if (extraDetails) inquiryText = inquiryText.replace('\n\nLooking forward', `\n\n${extraDetails}\n\nLooking forward`);
   if (callRequest) inquiryText = inquiryText.replace('I’d love to talk about a project.', 'I’d love to book an introductory call. Please confirm a time by email.');
   const subject = `${callRequest ? 'Greaux intro call' : 'Let’s Greaux'} · ${company || name}`;
-  const mailto = `mailto:dylan@garciasocial.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(inquiryText)}`;
+  const mailto = `mailto:dylan@greauxmedia.com?cc=char%40greauxmedia.com&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(inquiryText)}`;
   document.querySelector('#open-draft').href = mailto;
   document.querySelector('#copy-status').textContent = '';
   document.querySelector('#copy-fallback').hidden = true;

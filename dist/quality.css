@@ -47,3 +47,7 @@ html[data-motion='paused'] .service-track{animation-play-state:paused}
 .information-copy .growth-button{font-size:16px;border-radius:999px}
 @media(max-width:700px){.service-questions,.site-next{grid-template-columns:1fr;gap:24px;padding-block:36px}.service-questions summary{font-size:17px;padding-block:18px}.experience-proof-grid{grid-template-columns:1fr;gap:16px}.experience-proof-grid>a{padding:24px}.experience-proof{padding-bottom:40px}.site-next{margin-bottom:28px}.site-next p{font-size:18px}.person-bio{font-size:16px}.contact-introduction{font-size:17px}.motion-tools{margin-top:6px;margin-bottom:-26px}.information-copy p,.information-copy li{font-size:16px}.service-plan .scope-note{margin-top:20px}}
 @media(prefers-reduced-motion:reduce){.experience-proof-grid>a{transition:none}.motion-tools{display:none}}
+
+.contact-emails{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.page-contact .contact-emails{margin-block:28px 24px}
+.page-contact .contact-emails .growth-email{margin:0}
