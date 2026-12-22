@@ -34,26 +34,12 @@
 @media(max-width:620px){.business-chooser{width:calc(100% - 24px);max-height:calc(100dvh - 24px);padding:18px 20px 24px;border-radius:16px}.business-chooser-close{margin-bottom:16px}.business-chooser h2{font-size:clamp(31px,8.3vw,42px);margin-bottom:22px}.business-choice{padding:15px;font-size:16px}.page-service-detail .service-hero{padding-block:38px 42px}.service-detail h1{font-size:clamp(40px,11vw,60px)}.service-hero-copy>p{font-size:18px}.service-scope{padding-block:40px}.service-detail h2{font-size:clamp(32px,8.5vw,44px);margin-bottom:24px}.service-scope-grid{gap:14px}.service-scope-grid article{padding:24px}.service-scope-grid h3{font-size:23px}.service-scope-grid p{font-size:16px}.service-plan{grid-template-columns:1fr;gap:24px;padding-block:40px}.service-plan h2{margin:0}.service-plan p{font-size:18px}.service-contact{padding-block:40px;gap:24px}.service-contact h2{margin:0}.service-contact .growth-button{width:100%}}
 @media(prefers-reduced-motion:reduce){.business-choice{transition:none}}
 
-/* Campaign examples belong with the relevant service choice. */
+/* Keep relocated work in its original compact, staggered layout. */
 .service-proof{padding-block:0 64px}
-.service-proof .audience-proof{width:100%;max-width:960px;margin-inline:auto}
-.service-proof .audience-proof-grid{gap:20px;padding-bottom:28px}
-.service-proof .audience-proof-card{aspect-ratio:9/17;border-radius:18px}
-.service-proof .audience-proof-card:nth-child(2){margin-top:24px}
-.service-proof .audience-proof-card:nth-child(3){margin-top:48px}
-.service-proof .audience-proof-result{inset-inline:20px;bottom:22px}
-.service-proof .audience-proof-result strong{font-size:clamp(38px,4.5vw,64px)}
-.service-proof .audience-proof-result>span{font-size:14px}
-.service-proof .audience-proof-result .audience-proof-name{font-size:16px}
-.service-proof .audience-proof-foot p{font-size:13px}
+.service-proof .audience-proof{width:100%;max-width:640px;margin-inline:auto}
 .page-services .service-proof{padding-block:0 56px}
 .audience-brand-intro .audience-lead{margin-top:0}
-@media(max-width:620px){
-  .service-proof,.page-services .service-proof{padding-bottom:40px}
-  .service-proof .audience-proof{max-width:400px}
-  .service-proof .audience-proof-grid{grid-template-columns:1fr;gap:18px;padding-bottom:18px}
-  .service-proof .audience-proof-card{aspect-ratio:9/15}
-  .service-proof .audience-proof-card:nth-child(n){margin-top:0}
-  .service-proof .audience-proof-result strong{font-size:52px}
-  .service-proof .audience-proof-foot{align-items:flex-start;flex-direction:column;gap:6px}
-}
+:is(.page-services,.page-service-detail) .audience-service-grid h3{margin-top:0}
+:is(.page-services,.page-service-detail) .audience-service-grid p{grid-row:auto;margin-bottom:0}
+.page-service-detail .audience-section-heading h2,.page-service-detail .audience-systems h2{margin:0}
+@media(max-width:620px){.service-proof,.page-services .service-proof{padding-bottom:40px}}
