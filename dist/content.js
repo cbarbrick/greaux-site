@@ -4,40 +4,51 @@
   const context = document.querySelector('.content-context');
   const count = document.querySelector('.content-count');
   const brandFilter = document.querySelector('.brand-filter');
-  const brandSelect = brandFilter.querySelector('select');
+  const brandSelect = brandFilter?.querySelector('select');
+  const platformSelect = document.querySelector('.platform-filter select');
+  const empty = document.querySelector('.content-empty');
+  const creatorGallery = document.body.dataset.contentView === 'creators';
   const groups = [...document.querySelectorAll('[data-work-group]')];
   const brandNames = {
     ripit: 'RIPIT', motion: 'MOTION', amazon: 'Amazon', disney: 'Disney+',
     firetv: 'Amazon Fire TV', marvel: 'Marvel Studios',
     popsecret: 'Pop Secret', genaya: 'Genaya'
   };
-  const descriptions = {
+  const descriptions = creatorGallery ? {
+    all: 'Personal content and brand deals from Dylan and Charlotte.',
+    creators: 'Viral personal content without sponsorships.',
+    'brand-deals': 'Creator campaigns made with brands.'
+  } : {
     all: 'Brand campaigns, creator content, and TikTok Shop.',
     brands: 'Brand-channel highlights and creator partnerships.',
     creators: 'Dylan & Charlotte. Behind the content.',
     shop: 'Product discovery with @flowercrownbarbie.'
   };
-  function filterPosts(category) {
-    const brand = Object.hasOwn(brandNames, category) ? category : null;
+  function filterPosts(category, platform = new URLSearchParams(location.search).get('platform') || 'all') {
+    const brand = !creatorGallery && Object.hasOwn(brandNames, category) ? category : null;
+    if (!platformSelect || !['Instagram', 'TikTok', 'YouTube'].includes(platform)) platform = 'all';
     if (brand) category = 'brands';
     else if (!Object.hasOwn(descriptions, category)) category = 'all';
     let total = 0;
     cards.forEach(card => {
       const creditedBrands = [card.dataset.brand, ...(card.dataset.partners || '').split(' ')];
       card.hidden = (category !== 'all' && card.dataset.category !== category) ||
-        Boolean(brand && !creditedBrands.includes(brand));
+        Boolean(brand && !creditedBrands.includes(brand)) ||
+        (platform !== 'all' && card.querySelector('.content-preview').dataset.platform !== platform);
       if (!card.hidden) total++;
     });
     groups.forEach(group => { group.hidden = !group.querySelector('.content-card:not([hidden])'); });
     filters.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === (brand === "ripit" || brand === "motion" ? brand : category))));
-    brandFilter.hidden = !['all', 'brands'].includes(category);
-    brandSelect.value = brand || 'all';
-    document.querySelector('#group-brands').textContent = brand ? `${brandNames[brand]} highlights` : 'Brand campaigns';
+    if (brandFilter) brandFilter.hidden = !['all', 'brands'].includes(category);
+    if (brandSelect) brandSelect.value = brand || 'all';
+    if (platformSelect) platformSelect.value = platform;
+    if (empty) empty.hidden = total !== 0;
+    const brandHeading = document.querySelector('#group-brands');
+    if (brandHeading) brandHeading.textContent = brand ? `${brandNames[brand]} highlights` : 'Brand campaigns';
     context.textContent = brand ? `Selected ${brandNames[brand]} posts.` : descriptions[category];
     count.textContent = `${total} ${total === 1 ? 'post' : 'posts'}`;
   }
   filters.hidden = false;
-  filterPosts(new URLSearchParams(location.search).get('category') || 'all');
   function setCategory(category) {
     filterPosts(category);
     const url = new URL(location.href);
@@ -49,7 +60,14 @@
     const button = event.target.closest('[data-filter]');
     if (button) setCategory(button.dataset.filter);
   });
-  brandSelect.addEventListener('change', () => setCategory(brandSelect.value === 'all' ? 'brands' : brandSelect.value));
+  brandSelect?.addEventListener('change', () => setCategory(brandSelect.value === 'all' ? 'brands' : brandSelect.value));
+  platformSelect?.addEventListener('change', () => {
+    const url = new URL(location.href);
+    if (platformSelect.value === 'all') url.searchParams.delete('platform');
+    else url.searchParams.set('platform', platformSelect.value);
+    history.replaceState(null, '', url);
+    filterPosts(url.searchParams.get('category') || 'all');
+  });
   const dialog = document.querySelector('#content-dialog');
   const player = document.querySelector('.content-player');
   const original = document.querySelector('.content-original');
@@ -63,13 +81,18 @@
   function openVideo(link) {
     if (!dialog.showModal) return;
     const card = link.closest('.content-card');
-    if (card.hidden) setCategory(card.dataset.category);
+    if (card.hidden) {
+      const url = new URL(location.href);
+      url.searchParams.delete('platform');
+      history.replaceState(null, '', url);
+      setCategory(card.dataset.category);
+    }
     opener = link;
     currentVideo = card.id;
     clearTimeout(loadingTimer);
     const brand = card.querySelector('h3').textContent;
     document.querySelector('#content-dialog-title').textContent = `${brand}: ${link.dataset.title}`;
-    const views = card.querySelector('.showcase-result strong').textContent.replace('views', '').trim();
+    const views = card.querySelector('.showcase-result strong').firstChild.textContent.trim();
     metric.textContent = `${views} ${link.dataset.platform.replace(' Shop', '')} views · Recorded Dec. 7–8, 2026`;
     original.href = link.href;
     original.textContent = `Watch on ${link.dataset.platform.replace(' Shop', '')}`;

@@ -68,3 +68,14 @@
 @media(max-width:800px){.content-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content-intro .page-intro{grid-template-columns:1fr;gap:24px}.content-intro .page-title{font-size:clamp(58px,11vw,80px)}.content-intro .page-intro>p{max-width:580px}.content-stats a{grid-template-columns:1fr;gap:8px}.content-toolbar{align-items:flex-start;flex-direction:column;gap:14px}.content-cta .wrap{align-items:flex-start;flex-direction:column}.content-intro{padding-top:45px}.content-channels{grid-template-columns:1fr}.content-crosslink{align-items:flex-start;flex-direction:column;gap:12px}}
 @media(max-width:480px){.content-grid{gap:28px 14px}.content-preview{aspect-ratio:9/16;border-radius:6px}.content-preview-bottom{left:10px;right:10px;bottom:14px;gap:5px}.content-views{font-size:25px}.content-views small{font-size:12px}.content-play{width:34px;height:34px}.content-play svg{width:13px;height:13px}.content-platform{font-size:12px;padding:5px 8px;top:10px;left:10px}.content-card h2{font-size:18px}.content-account,.content-detail{font-size:13px}.content-stats strong{font-size:34px}.content-stats span{font-size:13px}.content-stats{gap:14px}.content-filters{gap:7px}.content-filters button{font-size:14px;padding-inline:14px}.content-view-label{font-size:13px}.content-intro{padding-bottom:32px}.content-cta{margin-bottom:40px}}
 @media(prefers-reduced-motion:reduce){.content-preview>img{transition:none}.content-preview:hover>img{transform:none}}
+
+.platform-filter select{font:450 14px var(--sans);background:transparent;color:var(--ink);border:1px solid #b5a68f;border-radius:25px;padding:11px 30px 11px 14px;min-height:44px;max-width:180px;cursor:pointer}
+.platform-filter select:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.page-creator-work .work-tabs{flex-wrap:wrap}
+.page-creator-work .work-group-title{margin-bottom:12px}
+.work-group-description{font-size:16px;line-height:1.5;color:var(--muted);margin:0 0 26px;max-width:680px}
+.page-creator-work .content-card.is-landscape{grid-column:span 2}
+.page-creator-work .content-card.is-landscape .content-preview{aspect-ratio:16/9}
+.page-creator-work .content-card.is-landscape .content-preview>img{object-fit:cover}
+.content-empty{font-size:16px;line-height:1.5;padding-block:24px}
+@media(max-width:480px){.page-creator-work .content-stats strong{font-size:30px}.page-creator-work .content-stats span{font-size:12px}.page-creator-work .work-tabs{gap:8px}.page-creator-work .work-tabs a{font-size:13px;padding-inline:14px}}
