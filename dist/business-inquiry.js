@@ -44,6 +44,7 @@
     campaign: { text: 'I’m preparing for a big moment.', service: 'Campaign planning' },
     'paid-social': { text: 'I have good ad sets, but they aren’t running properly.', service: 'Paid social' },
     consulting: { text: 'Everything is going well. I’m just not hitting the numbers I want.', service: 'Growth consulting' },
+    'getting-started': { text: 'I’m just getting started.', service: 'Growth consulting' },
     other: { text: 'I’d like help finding the right services for my business.', service: null }
   };
   const inquiry = document.querySelector('#inquiry-form');
