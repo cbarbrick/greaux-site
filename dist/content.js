@@ -73,7 +73,7 @@
   const original = document.querySelector('.content-original');
   const message = document.querySelector('.content-player-message');
   const metric = document.querySelector('.content-dialog-metric');
-  const previews = [...document.querySelectorAll('.content-preview[data-embed]')];
+  const previews = [...document.querySelectorAll('.content-preview[data-embed], .content-preview[data-external]')];
   let opener;
   let currentVideo;
   let loadingTimer;
@@ -93,34 +93,45 @@
     const brand = card.querySelector('h3').textContent;
     document.querySelector('#content-dialog-title').textContent = `${brand}: ${link.dataset.title}`;
     const views = card.querySelector('.showcase-result strong').firstChild.textContent.trim();
-    metric.textContent = `${views} ${link.dataset.platform.replace(' Shop', '')} views · Recorded Dec. 7–8, 2026`;
+    const recorded = card.dataset.recorded || 'Dec. 7–8, 2026';
+    metric.textContent = `${views} ${link.dataset.platform.replace(' Shop', '')} views · Recorded ${recorded}`;
     original.href = link.href;
     original.textContent = `Watch on ${link.dataset.platform.replace(' Shop', '')}`;
     message.textContent = 'Loading video…';
     message.hidden = false;
     player.setAttribute('aria-busy', 'true');
     dialog.classList.toggle('is-landscape', link.dataset.platform === 'YouTube');
-    const iframe = document.createElement('iframe');
-    iframe.title = link.dataset.title;
-    iframe.src = link.dataset.embed;
-    iframe.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
-    iframe.allowFullscreen = true;
-    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-    iframe.addEventListener('load', () => {
-      if (!player.contains(iframe)) return;
-      clearTimeout(loadingTimer);
+    dialog.classList.toggle('is-external', Boolean(link.dataset.external));
+    if (link.dataset.external) {
+      const poster = link.querySelector('img').cloneNode();
+      poster.className = 'content-external-poster';
+      poster.loading = 'eager';
+      player.replaceChildren(poster);
       player.setAttribute('aria-busy', 'false');
-      message.hidden = true;
-    });
-    function showFallback() {
-      if (!player.contains(iframe)) return;
-      player.setAttribute('aria-busy', 'false');
-      message.textContent = 'If the video doesn’t load, open the original post below.';
-      message.hidden = false;
+      message.textContent = link.dataset.external;
+    } else {
+      const iframe = document.createElement('iframe');
+      iframe.title = link.dataset.title;
+      iframe.src = link.dataset.embed;
+      iframe.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.addEventListener('load', () => {
+        if (!player.contains(iframe)) return;
+        clearTimeout(loadingTimer);
+        player.setAttribute('aria-busy', 'false');
+        message.hidden = true;
+      });
+      function showFallback() {
+        if (!player.contains(iframe)) return;
+        player.setAttribute('aria-busy', 'false');
+        message.textContent = 'If the video doesn’t load, open the original post below.';
+        message.hidden = false;
+      }
+      iframe.addEventListener('error', showFallback);
+      loadingTimer = setTimeout(showFallback, 12000);
+      player.replaceChildren(iframe);
     }
-    iframe.addEventListener('error', showFallback);
-    loadingTimer = setTimeout(showFallback, 12000);
-    player.replaceChildren(iframe);
     document.body.classList.add('modal-open');
     if (!dialog.open) dialog.showModal();
     const url = new URL(location.href);
