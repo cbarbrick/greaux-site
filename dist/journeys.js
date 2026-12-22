@@ -1,10 +1,12 @@
 (() => {
   const motion = document.querySelector('.motion-setting');
+  if (motion) motion.hidden = false;
   motion?.addEventListener('click', () => {
     const paused = document.documentElement.dataset.motion !== 'paused';
     document.documentElement.dataset.motion = paused ? 'paused' : 'playing';
     motion.textContent = paused ? 'Resume motion' : 'Pause motion';
     motion.setAttribute('aria-pressed', String(paused));
+    window.dispatchEvent(new Event('greaux:motionchange'));
   });
   function setupBrandOrbit(orbit) {
     const bubbles = [...orbit.querySelectorAll('.brand-bubble')];

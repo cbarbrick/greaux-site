@@ -54,13 +54,26 @@
     other: { text: 'I’d like help finding the right services for my business.', service: null }
   };
   const inquiry = document.querySelector('#inquiry-form');
-  const challenge = new URLSearchParams(location.search).get('challenge');
-  if (!inquiry || !Object.hasOwn(challenges, challenge)) return;
-
-  const selected = challenges[challenge];
-  const context = challenge.startsWith('creator-') ? 'Creator goal' : 'Business challenge';
-  if (!inquiry.elements.project.value) inquiry.elements.project.value = `${context}: ${selected.text}\n\n`;
+  if (!inquiry) return;
+  const params = new URLSearchParams(location.search);
+  const challenge = params.get('challenge');
+  const services = {
+    'social-management': 'Social media management',
+    'creator-content': 'Creator partnerships',
+    'tiktok-shop': 'TikTok Shop',
+    'digital-systems': 'Websites & AI'
+  };
+  const selected = Object.hasOwn(challenges, challenge) ? challenges[challenge] : null;
+  const service = selected?.service || services[params.get('service')];
+  if (selected) {
+    const context = challenge.startsWith('creator-') ? 'Creator goal' : 'Business challenge';
+    const summary = document.querySelector('#selected-challenge');
+    if (summary) { summary.textContent = `${context}: ${selected.text}`; summary.hidden = false; }
+    if (inquiry.elements.challenge) inquiry.elements.challenge.value = selected.text;
+    const label = document.querySelector('#project-label');
+    if (label) label.textContent = 'Tell us more';
+  }
   inquiry.querySelectorAll('input[name="service"]').forEach(input => {
-    if (input.value === selected.service) input.checked = true;
+    if (input.value === service) input.checked = true;
   });
 })();

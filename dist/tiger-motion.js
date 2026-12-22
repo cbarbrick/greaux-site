@@ -7,7 +7,7 @@
   let visible = !('IntersectionObserver' in window);
   let failed = false;
 
-  const motionAllowed = () => !reducedMotion.matches && !connection?.saveData && !failed;
+  const motionAllowed = () => !reducedMotion.matches && !connection?.saveData && !failed && document.documentElement.dataset.motion !== 'paused';
 
   const syncPlayback = () => {
     if (!motionAllowed()) {
@@ -38,6 +38,7 @@
     syncPlayback();
   });
   reducedMotion.addEventListener('change', syncPlayback);
+  window.addEventListener('greaux:motionchange', syncPlayback);
   connection?.addEventListener?.('change', syncPlayback);
   document.addEventListener('visibilitychange', syncPlayback);
 

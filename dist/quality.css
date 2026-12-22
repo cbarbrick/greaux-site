@@ -1,0 +1,49 @@
+/* Consistent finishing details without changing the compact proof-card layout. */
+:where(a,button,input,textarea,select,summary):focus-visible{outline:2px solid #6b4b2f;outline-offset:4px}
+.service-hero-copy,.service-plan>div,.contact-page-intro{min-width:0}
+.service-plan .scope-note{font-size:14px;line-height:1.6;color:var(--muted);margin:24px 0 0}
+.service-questions{display:grid;grid-template-columns:1fr 1fr;gap:64px;padding-block:56px;border-bottom:1px solid var(--line)}
+.service-detail .service-questions h2{font-family:var(--sans);text-transform:none;font-weight:600;font-size:clamp(28px,3vw,38px);line-height:1.2;margin:0}
+.service-questions details{border-top:1px solid var(--line)}
+.service-questions details:last-child{border-bottom:1px solid var(--line)}
+.service-questions summary{display:flex;align-items:center;justify-content:space-between;gap:20px;list-style:none;cursor:pointer;font-size:18px;font-weight:550;line-height:1.45;padding:22px 0;min-height:44px}
+.service-questions summary::-webkit-details-marker{display:none}
+.service-questions summary::after{content:'+';font-size:24px;font-weight:400;flex:none}
+.service-questions details[open] summary::after{content:'−'}
+.service-questions details p{font-size:16px;line-height:1.65;margin:0 0 24px;max-width:590px}
+.experience-proof{padding-block:0 56px}
+.service-detail .experience-proof h2{font-family:var(--sans);text-transform:none;font-size:clamp(25px,2.5vw,34px);font-weight:550;line-height:1.25;margin-bottom:24px}
+.experience-proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.experience-proof-grid>a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px 24px;padding:28px;border:1px solid var(--line);border-radius:16px;background:#ffffff40;transition:background .15s}
+.experience-proof-grid>a:hover{background:var(--surface)}
+.experience-proof-grid img{grid-column:2;grid-row:1/3;width:90px;height:60px;object-fit:contain;border-radius:6px}
+.experience-proof-grid strong{font-family:'Anton','Impact',sans-serif;font-size:48px;line-height:1;font-weight:400}
+.experience-proof-grid span{font-size:15px;font-weight:550;line-height:1.4}
+.experience-proof-grid p{grid-column:1/-1;font-size:16px;line-height:1.6;margin:0}
+.growth-person .person-bio{font-size:17px;line-height:1.65;margin:20px 0 12px;max-width:560px}
+.person-links{display:flex;flex-wrap:wrap;gap:8px 24px}
+.person-links a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:550;text-decoration:underline;text-underline-offset:5px}
+.site-next{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:64px;margin-bottom:56px;padding-block:48px;border-top:1px solid var(--line)}
+.site-next h2{font-family:'Anton','Impact',sans-serif;text-transform:uppercase;font-size:clamp(40px,5vw,64px);line-height:1.08;font-weight:400;letter-spacing:-.015em;margin:0}
+.site-next p{font-size:20px;line-height:1.55;max-width:500px;margin:0 0 24px}
+.site-next .growth-button{border-radius:999px;font-size:16px}
+.motion-tools{display:flex;justify-content:flex-end;margin-top:12px;margin-bottom:-30px;position:relative;z-index:1}
+html[data-motion='paused'] .service-track{animation-play-state:paused}
+.service-window:focus-within .service-track,.service-window:hover .service-track{animation-play-state:paused}
+.service-window:focus-within{overflow:auto;mask-image:none}
+.brand-preview{background:var(--cream);color:var(--ink);border-color:var(--line);box-shadow:0 12px 28px #55442d25}
+.brand-preview .preview-brand,.brand-preview .preview-summary{color:var(--muted)}
+.contact-introduction{font-size:19px;line-height:1.6;max-width:430px;margin:24px 0}
+.contact-expectation{font-size:15px;line-height:1.6;max-width:430px;margin:24px 0 0;color:var(--muted)}
+.selected-challenge{border-left:2px solid #8c795e;padding:8px 0 8px 16px;font-size:16px;line-height:1.5;margin:0}
+.call-fields{display:grid;gap:19px}
+.form-privacy{font-size:13px;line-height:1.5;color:var(--muted);margin:0;text-align:center}
+.form-privacy a{text-decoration:underline;text-underline-offset:3px}
+.page-information .information-copy{max-width:760px;padding-block:48px 64px}
+.information-copy h1{font-family:'Anton','Impact',sans-serif;font-size:clamp(48px,7vw,80px);font-weight:400;text-transform:uppercase;line-height:1.1;letter-spacing:-.02em}
+.information-copy h2{font-size:25px;line-height:1.25;margin-top:36px}
+.information-copy p,.information-copy li{font-size:18px;line-height:1.65}
+.information-copy a:not(.growth-button){text-decoration:underline;text-underline-offset:4px}
+.information-copy .growth-button{font-size:16px;border-radius:999px}
+@media(max-width:700px){.service-questions,.site-next{grid-template-columns:1fr;gap:24px;padding-block:36px}.service-questions summary{font-size:17px;padding-block:18px}.experience-proof-grid{grid-template-columns:1fr;gap:16px}.experience-proof-grid>a{padding:24px}.experience-proof{padding-bottom:40px}.site-next{margin-bottom:28px}.site-next p{font-size:18px}.person-bio{font-size:16px}.contact-introduction{font-size:17px}.motion-tools{margin-top:6px;margin-bottom:-26px}.information-copy p,.information-copy li{font-size:16px}.service-plan .scope-note{margin-top:20px}}
+@media(prefers-reduced-motion:reduce){.experience-proof-grid>a{transition:none}.motion-tools{display:none}}
