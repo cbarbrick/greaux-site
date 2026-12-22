@@ -1,0 +1,18 @@
+.work-clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px;width:100%;max-width:500px;clear:both}
+.work-clip{display:block;min-width:0;text-decoration:none}
+.work-clip-poster{position:relative;display:block;aspect-ratio:9/16;overflow:hidden;border-radius:10px;background:var(--surface)}
+.work-clip-poster img{width:100%;height:100%;object-fit:cover}
+.work-clip-play{position:absolute;left:50%;top:50%;translate:-50% -50%;display:grid;place-items:center;width:38px;height:38px;border:1px solid #fff9;border-radius:50%;background:#30291de6;color:#fff}
+.work-clip-play svg{width:16px;height:16px;margin-left:2px;fill:currentColor}
+.work-clip:hover .work-clip-play,.work-clip:focus-visible .work-clip-play{background:#7d6544}
+.work-clip-name{display:block;margin-top:9px;font-size:13px;font-weight:600;line-height:1.4;letter-spacing:0}
+.work-clip-dialog{padding:20px;width:min(470px,calc(100% - 28px));max-height:calc(100svh - 28px);border:1px solid var(--line);border-radius:16px;background:var(--cream);color:var(--ink);overflow:auto}
+.work-clip-dialog::backdrop{background:#261d16bb;backdrop-filter:blur(5px)}
+.work-clip-dialog-header{display:flex;align-items:start;gap:16px;margin-bottom:16px}
+.work-clip-dialog-header h2{font-family:var(--sans);font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.02em;text-transform:none;margin:0;flex:1}
+.work-clip-dialog-header form{margin:0;flex:none}
+.work-clip-dialog-header button{min-height:44px;padding:10px 15px;border:1px solid var(--line);border-radius:999px;background:transparent;font-size:14px}
+.work-clip-player video{display:block;width:auto;height:min(68svh,680px);max-width:100%;margin:auto;border-radius:10px;background:var(--surface);aspect-ratio:9/16}
+.work-clip-fallback{font-size:14px;line-height:1.5;margin:16px 0 0}
+.work-clip-fallback a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:500px){.work-clips{gap:9px}.work-clip-name{font-size:12px}.work-clip-play{width:32px;height:32px}.work-clip-dialog{padding:16px}.work-clip-dialog-header h2{font-size:18px}}
