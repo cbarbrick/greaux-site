@@ -47,3 +47,5 @@
 .creator-service-options .audience-text-link{margin-top:18px}
 .creator-community{padding-bottom:48px}
 .page-creator-detail .service-contact .growth-button{white-space:normal;text-align:center;max-width:100%}
+
+.service-proof .service-proof-title{font-family:var(--sans);font-size:clamp(22px,2.3vw,30px);font-weight:550;line-height:1.25;letter-spacing:-.02em;text-transform:none;margin:0 0 24px}
