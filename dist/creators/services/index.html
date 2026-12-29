@@ -29,6 +29,29 @@
   <link rel="stylesheet" href="/audience.css?v=cleanup-3">
   <link rel="stylesheet" href="/business.css?v=creator-work-6">
   <link rel="stylesheet" href="/quality.css?v=2">
+  <style>
+    html:has(#creator-community:target) { scroll-behavior: auto; }
+    #creator-community:target {
+      border: 0;
+      border-radius: 1rem;
+      padding: clamp(1.5rem, 4vw, 3rem);
+      color: var(--cream);
+      background: var(--ink);
+    }
+    #creator-community:target h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
+    #creator-community:target p { font-size: 1rem; color: var(--cream); }
+    #creator-community:target a {
+      padding: .875rem 1.375rem;
+      border-radius: 999px;
+      background: #f29d47;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    #creator-community:target a:is(:hover, :focus-visible) {
+      background: var(--cream);
+      outline-color: var(--cream);
+    }
+  </style>
 </head>
 <body class="page-creators">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -149,7 +172,7 @@
         <h2 id="creator-partnership-title">Your next breakout<br>starts with a plan.</h2>
         <div><p>Bring your channels, your goals, and the content you want to make. We’ll discuss the creative direction, publishing plan, and support that fit your next stage.</p><a class="growth-button" href="/contact/?intent=call&amp;challenge=creator-other">Request a strategy call</a></div>
       </div>
-      <div class="audience-community">
+      <div class="audience-community" id="creator-community" tabindex="-1">
         <div><h3>Start with the free creator network.</h3><p>Get advice, practical teaching, and access to UGC and paid-partnership opportunities in our Discord community.</p></div>
         <a class="audience-text-link" href="mailto:dylan@greauxmedia.com?cc=char%40greauxmedia.com&amp;subject=Greaux%20Creator%20Network%20%C2%B7%20Discord%20Invite&amp;body=Hi%20Dylan%20and%20Charlotte%2C%0A%0AI%E2%80%99d%20love%20to%20join%20the%20free%20Greaux%20creator%20network.%20Please%20send%20me%20the%20Discord%20invite.%0A%0AMy%20social%20handle%3A%20">Get your free invite</a>
       </div>
