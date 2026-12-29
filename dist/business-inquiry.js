@@ -46,12 +46,12 @@
     'creator-growth': { text: 'I’m posting consistently, but my growth has stalled.', service: 'Growth consulting' },
     'creator-getting-started': { text: 'I’m just getting started.', service: 'Social strategy' },
     'creator-other': { text: 'I’d like help finding the right support for my content.', service: null },
-    distribution: { text: 'I have a lot of content but don’t know how to distribute it.', service: 'Mass media distribution' },
-    campaign: { text: 'I’m preparing for a big moment.', service: 'Campaign planning' },
-    'paid-social': { text: 'I have good ad sets, but they aren’t running properly.', service: 'Paid social' },
-    consulting: { text: 'Everything is going well. I’m just not hitting the numbers I want.', service: 'Growth consulting' },
-    'getting-started': { text: 'I’m just getting started.', service: 'Growth consulting' },
-    other: { text: 'I’d like help finding the right services for my business.', service: null }
+    distribution: { text: 'We have tons of content but struggle to get it seen.', service: 'Mass media distribution' },
+    campaign: { text: 'We have a major launch coming up and need exposure.', service: 'Campaign planning' },
+    'paid-social': { text: 'We’re spending money on ads without seeing results.', service: 'Paid social' },
+    consulting: { text: 'We’re growing, but we know we could be doing better.', service: 'Growth consulting' },
+    'getting-started': { text: 'We’re starting from scratch and need direction.', service: 'Growth consulting' },
+    other: { text: 'Something else.', service: null }
   };
   const inquiry = document.querySelector('#inquiry-form');
   if (!inquiry) return;
