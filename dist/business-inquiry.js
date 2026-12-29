@@ -7,7 +7,9 @@
       if (chooser.open) return;
       chooser.showModal();
       document.body.classList.add('modal-open');
-      chooser.querySelector('.business-choice').focus();
+      // Let the Brands heading take focus without highlighting the first answer.
+      if (chooser.querySelector('[autofocus]')) chooser.scrollTop = 0;
+      else chooser.querySelector('.business-choice').focus();
     };
     openers.forEach(opener => opener.addEventListener('click', event => {
       event.preventDefault();
